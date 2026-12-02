@@ -30,7 +30,7 @@ Section Order:
 
 ### Changed
 
-- CI: checks run only on pull requests and pushes to `master`, the PyPI build test only on releases
+- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
 
 ## [5.3.0] - 2026-11-24
 
