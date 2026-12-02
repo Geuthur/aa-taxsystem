@@ -9,10 +9,7 @@ env:
 on:
   push:
     branches:
-      - '**'
-
-    tags-ignore:
-      - '**'
+      - master
   pull_request:
     branches:
       - '**'
@@ -91,7 +88,6 @@ jobs:
       matrix:
         python-version:
         # https://endoflife.date/python
-          - '3.11' # [LTS] Maintained until: October 2027
           - '3.12' # [LTS] Maintained until: October 2028
           - '3.13' # [LTS] Maintained until: October 2029
           - '3.14' # [LTS] Maintained until: October 2030
@@ -99,6 +95,7 @@ jobs:
         database:
           # https://endoflife.date/mysql
           - mysql:8.4     # [LTS] Maintained until: April 2032
+          - mysql:9.7     # [LTS] https://endoflife.date/mysql
           # https://endoflife.date/mariadb and https://mariadb.com/kb/en/mariadb-server-release-dates/
           - mariadb:10.11 # [LTS] Maintained until: February 2028
           - mariadb:11.4 # [LTS] Maintained until: May 2029
