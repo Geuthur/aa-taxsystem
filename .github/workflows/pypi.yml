@@ -1,13 +1,6 @@
 name: PyPi Build Test
 
 on:
-  push:
-    paths-ignore:
-      - "**.css"
-      - "**.js"
-      - "**.md"
-    branches:
-      - master
   pull_request:
     paths-ignore:
       - "**.css"
