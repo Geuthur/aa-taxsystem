@@ -1,11 +1,8 @@
 name: PyPi Build Test
 
 on:
-  pull_request:
-    paths-ignore:
-      - "**.css"
-      - "**.js"
-      - "**.md"
+  release:
+    types: [released, prereleased]
 
 jobs:
   build-test:
