@@ -40,7 +40,7 @@ dependencies = [
 optional-dependencies.tests-allianceauth-development = [
     "aa-discordnotify",
     "aa-evesde-factory",
-    "allianceauth>=6.0.0a1,<7",
+    "allianceauth>=6.0.0a2,<7",
     "allianceauth-discordbot",
     "coverage",
     "dhooks-lite>=1,<3",
