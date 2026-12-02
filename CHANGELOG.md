@@ -30,6 +30,7 @@ Section Order:
 
 - [ADD] Optional extra `tests-allianceauth-development` (test packages plus the Alliance Auth 6 pre-release) for the tox environment `allianceauth-development` and `make tox-tests-development`, with separate test settings in `testauth/settings/development/`; a non-blocking CI job "AA Development" runs it on Python 3.13 and 3.14.
 - [FIX] Compatibility with Alliance Auth 6 (pre-release) and Django 6: the `eveonline` migration dependencies of `0001_initial`, `0001_init_v3` and `0010_create_alliance_corporation` now point to `0019_v5squash` (Alliance Auth 6 removed the older `eveonline` migrations, `0019_v5squash` exists in Alliance Auth 5 as well), and `AccountStatus.html()` passes its values to `format_html` as arguments (Django 6 no longer accepts `format_html` without arguments). Works with Alliance Auth 5 and 6.
+- [CHANGE] Tests: the Alliance Auth 6 pre-release in the optional extra `tests-allianceauth-development` is raised to `>=6.0.0a2`
 
 ## [5.3.0] - 2026-11-24
 
