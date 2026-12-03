@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Tests: `test_client_loads_with_debug_disabled` checks that the ESI client loads every operation the app needs with `DEBUG=False`
+
 ### Fixed
 
 - [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
