@@ -12,10 +12,23 @@ from taxsystem import __app_name__
 from taxsystem.models.general import General
 
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
-PY_PATTERN = re.compile(
-    r"""(?:permission_required|has_perm)\(\s*["'](\w+)\.(\w+)["']"""
+# Django `permission_required`, `has_perm`, `has_perms` and Alliance Auth
+# `permissions_required` (a list there means "any of them"). The argument is a
+# string, a list or a tuple; every entry is checked.
+PY_CALL_PATTERN = re.compile(
+    r"""(?:permissions?_required|has_perms?)\(\s*"""
+    r"""(\[[^\]]*\]|\([^)]*\)|["'][\w.]+["'])"""
 )
+PY_PERM_PATTERN = re.compile(r"""["'](\w+)\.(\w+)["']""")
 TEMPLATE_PATTERN = re.compile(r"""perms\.(\w+)\.(\w+)""")
+
+
+def _permissions_in_python(text):
+    """Return (app_label, codename) for every entry of every permission check."""
+    found = []
+    for argument in PY_CALL_PATTERN.findall(text):
+        found.extend(PY_PERM_PATTERN.findall(argument))
+    return found
 
 
 def _used_permissions():
@@ -25,14 +38,44 @@ def _used_permissions():
         if "tests" in path.parts or "migrations" in path.parts:
             continue
         if path.suffix == ".py":
-            pattern = PY_PATTERN
+            find = _permissions_in_python
         elif path.suffix == ".html":
-            pattern = TEMPLATE_PATTERN
+            find = TEMPLATE_PATTERN.findall
         else:
             continue
-        for label, codename in pattern.findall(path.read_text(encoding="utf-8")):
+        for label, codename in find(path.read_text(encoding="utf-8")):
             found.append((path.name, label, codename))
     return found
+
+
+class TestPermissionPattern(TestCase):
+    """The Python pattern finds every entry of every supported permission check."""
+
+    def test_finds_every_entry_of_every_form(self):
+        code = """
+@permission_required("taxsystem.basic_access")
+@permission_required(["taxsystem.basic_access", "taxsystem.manage_access"])
+@permissions_required(
+    ("taxsystem.manage_access", "taxsystem.full_access"),
+)
+@permissions_required("taxsystem.full_access")
+user.has_perm('taxsystem.basic_access')
+user.has_perms(["taxsystem.manage_access", "taxsystem.full_access"])
+"""
+        self.assertEqual(
+            _permissions_in_python(code),
+            [
+                ("taxsystem", "basic_access"),
+                ("taxsystem", "basic_access"),
+                ("taxsystem", "manage_access"),
+                ("taxsystem", "manage_access"),
+                ("taxsystem", "full_access"),
+                ("taxsystem", "full_access"),
+                ("taxsystem", "basic_access"),
+                ("taxsystem", "manage_access"),
+                ("taxsystem", "full_access"),
+            ],
+        )
 
 
 class TestPermissionStrings(TestCase):

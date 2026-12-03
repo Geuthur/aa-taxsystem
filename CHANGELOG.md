@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
+
 ### Changed
 
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
