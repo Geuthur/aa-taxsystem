@@ -16,7 +16,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.3.1",
-    "aa-geuthur-react": "^1.8.0",
+    "aa-geuthur-react": "^2.0.0",
     "apexcharts": "^8.9.2",
     "csv-stringify": "^6.9.0",
     "i18next": "^27.2.10",
