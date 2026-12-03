@@ -20,11 +20,31 @@ from esi.exceptions import (
 
 # AA TaxSystem
 from taxsystem.errors import DownTimeError
-from taxsystem.providers import is_retryable_esi_error, retry_task_on_esi_error
+from taxsystem.providers import esi, is_retryable_esi_error, retry_task_on_esi_error
 from taxsystem.tests import NoSocketsTestCase
 from taxsystem.tests.testdata.esi import retryable_errors
 
 MODULE_PATH = "taxsystem.providers"
+
+
+class TestEsiClient(NoSocketsTestCase):
+    @override_settings(DEBUG=False)
+    def test_client_loads_with_debug_disabled(self):
+        # when
+        client = esi.client
+        # then
+        self.assertTrue(hasattr(client.Wallet, "GetCorporationsCorporationIdWallets"))
+        self.assertTrue(
+            hasattr(client.Wallet, "GetCorporationsCorporationIdWalletsDivisionJournal")
+        )
+        self.assertTrue(
+            hasattr(client.Corporation, "GetCorporationsCorporationIdDivisions")
+        )
+        self.assertTrue(
+            hasattr(client.Corporation, "GetCorporationsCorporationIdMembertracking")
+        )
+        self.assertTrue(hasattr(client.Character, "GetCharactersCharacterIdRoles"))
+        self.assertTrue(hasattr(client.Universe, "PostUniverseNames"))
 
 
 @override_settings(CELERY_ALWAYS_EAGER=True, CELERY_EAGER_PROPAGATES_EXCEPTIONS=True)
