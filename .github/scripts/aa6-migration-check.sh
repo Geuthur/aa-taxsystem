@@ -13,6 +13,10 @@
 set -euo pipefail
 
 APP=taxsystem
+# Apps installed only in the AA 5 test settings (no release for AA 6 yet).
+# Alliance Auth 6 refuses to switch primary keys while migrations of apps that are
+# not installed exist, so these are uninstalled (migrate <app> zero) before step 3.
+AA5_ONLY_APPS=""
 MIGRATIONS="$APP/migrations"
 AA5=.tox/allianceauth-latest/bin/python
 AA6=.tox/allianceauth-development/bin/python
@@ -63,6 +67,12 @@ aa5 -m django migrate --noinput
 aa5 -m django showmigrations eveonline "$APP"
 aa5 .github/scripts/aa6_migration_check.py seed "$SNAPSHOT"
 echo "::endgroup::"
+
+for app in $AA5_ONLY_APPS; do
+    echo "::group::Uninstall $app (AA 5 only) before the upgrade"
+    aa5 -m django migrate "$app" zero --noinput
+    echo "::endgroup::"
+done
 
 echo "::group::3. AA 6: migrate the same database and verify the data"
 aa6 -m django migrate --noinput
