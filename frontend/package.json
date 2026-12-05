@@ -19,7 +19,7 @@
     "aa-geuthur-react": "^2.0.0",
     "apexcharts": "^8.9.2",
     "csv-stringify": "^6.9.0",
-    "i18next": "^27.2.10",
+    "i18next": "^27.2.11",
     "i18next-http-backend": "^4.1.2",
     "js-cookie": "^3.0.8",
     "lucide-react": "^1.84.0",
