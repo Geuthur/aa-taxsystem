@@ -19,10 +19,16 @@ class AccountStatus(models.TextChoices):
         """Return the HTML for the status."""
         if text:
             return format_html(
-                f"<span class='badge bg-{self.color()}' data-bs-tooltip='aa-taxsystem' title='{self.label}'>{self.label}</span>"
+                "<span class='badge bg-{}' data-bs-tooltip='aa-taxsystem' title='{}'>{}</span>",
+                self.color(),
+                self.label,
+                self.label,
             )
         return format_html(
-            f"<span class='btn btn-sm btn-square bg-{self.color()}' data-bs-tooltip='aa-taxsystem' title='{self.label}'>{self.icon()}</span>"
+            "<span class='btn btn-sm btn-square bg-{}' data-bs-tooltip='aa-taxsystem' title='{}'>{}</span>",
+            self.color(),
+            self.label,
+            self.icon(),
         )
 
     def color(self) -> str:
@@ -36,14 +42,14 @@ class AccountStatus(models.TextChoices):
         return status_map.get(self, "secondary")
 
     def icon(self) -> str:
-        """Return description for an enum object."""
+        """Return the icon HTML for an enum object."""
         status_map = {
             self.ACTIVE: "<i class='fas fa-check'></i>",
             self.INACTIVE: "<i class='fas fa-user-slash'></i>",
             self.DEACTIVATED: "<i class='fas fa-user-clock'></i>",
             self.MISSING: "<i class='fas fa-question'></i> ",
         }
-        return status_map.get(self, "")
+        return mark_safe(status_map.get(self, ""))
 
 
 class PaymentRequestStatus(models.TextChoices):

@@ -34,6 +34,7 @@ Section Order:
 
 ### Fixed
 
+- [FIX] Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
 - [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
 
 ### Changed
