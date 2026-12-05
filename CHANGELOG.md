@@ -34,6 +34,7 @@ Section Order:
 
 ### Fixed
 
+- [FIX] Migrations depend on `eveonline.0019_v5squash` instead of `0017_…`, which Alliance Auth 6 no longer ships
 - [FIX] Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
 - [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
 
@@ -44,6 +45,7 @@ Section Order:
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
 - Requires Python 3.12 or newer
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 
 ## [5.3.0] - 2026-11-24
 
