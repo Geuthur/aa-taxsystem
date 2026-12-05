@@ -229,3 +229,60 @@ jobs:
         env:
           TOX_ENV: allianceauth-development
         run: tox -v -e ${{ env.TOX_ENV }}
+
+  # Test the database upgrade from the last release on Alliance Auth 5
+  # to the current code on Alliance Auth 6 (migrate, makemigrations --check, data kept)
+  # Non-blocking: not part of the "Pass All Checks" ruleset
+  test-migration:
+    needs: [pre-commit, frontend]
+    name: AA Migration (AA 5 to AA 6 with ${{ matrix.database }})
+    runs-on: ubuntu-latest
+
+    continue-on-error: true
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - '3.13'
+        database:
+          - mariadb:11.4
+
+    # Set up services
+    services:
+      database:
+        image: ${{ matrix.database }}
+        env:
+          MYSQL_ROOT_PASSWORD: temp_password_aa_tox_tests
+          MYSQL_DATABASE: temp_allianceauth
+        ports:
+          - 3306:3306
+        options: --tmpfs /var/lib/mysql
+
+    steps:
+      # Checkout the repository with tags (the upgrade starts at the last release)
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install Redis
+        uses: shogo82148/actions-setup-redis@v1.60.0
+        with:
+          redis-version: ${{ env.REDIS_VERSION }}
+
+      # Set up Python
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # Install Tox
+      - name: Install Tox
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade tox
+
+      # Migrate under AA 5, seed data, migrate under AA 6 and verify the data
+      - name: Run Migration Check
+        run: bash .github/scripts/aa6-migration-check.sh
