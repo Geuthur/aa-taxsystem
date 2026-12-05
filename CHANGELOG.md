@@ -34,6 +34,7 @@ Section Order:
 
 ### Fixed
 
+- Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - [FIX] Migrations depend on `eveonline.0019_v5squash` instead of `0017_…`, which Alliance Auth 6 no longer ships
 - [FIX] Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
 - [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
