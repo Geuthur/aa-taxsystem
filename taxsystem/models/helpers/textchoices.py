@@ -88,6 +88,36 @@ class PaymentActions(models.TextChoices):
     REVISER_COMMENT = "Reviser Comment", _("Reviser Comment")
 
 
+class AccountHistoryType(models.TextChoices):
+    """Type of an entry in the account history (ledger of a tax account)."""
+
+    TAX_DEDUCTED = "tax_deducted", _("Tax Deducted")
+    TAX_NOT_DEDUCTED = "tax_not_deducted", _("Tax Not Deducted")
+    PAYMENT_CREDITED = "payment_credited", _("Payment Credited")
+    PAYMENT_REVERSED = "payment_reversed", _("Payment Reversed")
+    ACCOUNT_RESET = "account_reset", _("Account Reset")
+
+    def color(self) -> str:
+        """Return bootstrap color for the entry type."""
+        color_map = {
+            self.TAX_DEDUCTED: "danger",
+            self.TAX_NOT_DEDUCTED: "secondary",
+            self.PAYMENT_CREDITED: "success",
+            self.PAYMENT_REVERSED: "warning",
+            self.ACCOUNT_RESET: "info",
+        }
+        return color_map.get(self, "secondary")
+
+
+class AccountHistoryReason(models.TextChoices):
+    """Reason why a due tax was not deducted."""
+
+    DEFAULT = "", ""
+    TAX_FREE = "tax_free", _("Tax-free group")
+    INACTIVE = "inactive", _("Account inactive")
+    DEACTIVATED = "deactivated", _("Account deactivated")
+
+
 class ActionType(models.TextChoices):
     DEFAULT = "", ""
     TAX_ACCOUNT = "account", _("Tax Account")

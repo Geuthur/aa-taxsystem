@@ -30,6 +30,8 @@ Section Order:
 
 ### Added
 
+- Account history per tax account: every tax deduction, credited or reversed payment and reset with the balance before and after
+- Account history entry (without deduction) when a due tax is skipped because the account is tax-free, inactive or deactivated
 - Tests: `test_client_loads_with_debug_disabled` checks that the ESI client loads every operation the app needs with `DEBUG=False`
 
 ### Fixed

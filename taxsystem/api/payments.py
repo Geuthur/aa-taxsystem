@@ -20,6 +20,7 @@ from taxsystem.api.helpers import core
 from taxsystem.api.helpers.owner import get_owner
 from taxsystem.helpers import eveonline
 from taxsystem.models.helpers.textchoices import (
+    AccountHistoryType,
     AccountStatus,
     ActionType,
     AdminActions,
@@ -85,6 +86,31 @@ def _serialize_payment(payment, can_manage: bool) -> schema.PaymentCorporationSc
     )
 
 
+def _serialize_history_entry(entry) -> schema.AccountHistorySchema:
+    """Serialize an account history entry."""
+    performed_by = "System"
+    if entry.user is not None:
+        main = getattr(getattr(entry.user, "profile", None), "main_character", None)
+        performed_by = main.character_name if main else entry.user.username
+
+    entry_type = AccountHistoryType(entry.entry_type)
+    return schema.AccountHistorySchema(
+        history_id=entry.pk,
+        date=timezone.localtime(entry.date).strftime("%Y-%m-%d %H:%M:%S"),
+        entry_type=entry.entry_type,
+        entry_type_label=str(entry_type.label),
+        color=entry_type.color(),
+        reason=entry.reason,
+        reason_label=str(entry.get_reason_display()),
+        amount=entry.amount,
+        deposit_before=entry.deposit_before,
+        deposit_after=entry.deposit_after,
+        payment_id=entry.payment_id,
+        performed_by=performed_by,
+        comment=entry.comment,
+    )
+
+
 # pylint: disable=too-many-statements, too-many-return-statements
 def _execute_payment_action(
     user, owner, payment_pk: int, action: str, comment: str = ""
@@ -111,8 +137,17 @@ def _execute_payment_action(
                 payment.reviser = reviser_name
                 payment.save()
 
+                deposit_before = payment.account.deposit
                 payment.account.deposit += payment.amount
                 payment.account.save()
+                payment.account.history_entry(
+                    AccountHistoryType.PAYMENT_CREDITED,
+                    payment.amount,
+                    deposit_before,
+                    user=user,
+                    payment=payment,
+                    comment=comment,
+                ).save()
 
                 payment.transaction_log(
                     user=user,
@@ -164,8 +199,17 @@ def _execute_payment_action(
                     return 400, {"error": gettext("Payment is approved or rejected.")}
 
                 if not payment.is_rejected:
+                    deposit_before = payment.account.deposit
                     payment.account.deposit -= payment.amount
                     payment.account.save()
+                    payment.account.history_entry(
+                        AccountHistoryType.PAYMENT_REVERSED,
+                        payment.amount,
+                        deposit_before,
+                        user=user,
+                        payment=payment,
+                        comment=comment,
+                    ).save()
 
                 payment.request_status = PaymentRequestStatus.PENDING
                 payment.reviser = ""
@@ -198,8 +242,16 @@ def _execute_payment_action(
                 reason = comment or "Deleted via TaxSystem"
 
                 if payment.is_approved:
+                    deposit_before = payment.account.deposit
                     payment.account.deposit -= payment.amount
                     payment.account.save()
+                    payment.account.history_entry(
+                        AccountHistoryType.PAYMENT_REVERSED,
+                        payment.amount,
+                        deposit_before,
+                        user=user,
+                        comment=f"Payment deleted ({name}): {reason}",
+                    ).save()
 
                 payment.delete()
 
@@ -464,6 +516,56 @@ class PaymentsApiEndpoints:
                 return 403, {"error": gettext("Permission Denied.")}
             return get_payments(request, owner_id, character_id=character_id)
 
+        @api.get(
+            "owner/{owner_id}/account-history/",
+            response={
+                200: list[schema.AccountHistorySchema],
+                403: schema.ErrorSchema,
+                404: schema.ErrorSchema,
+            },
+            tags=self.tags,
+            summary="Get the account history (deductions, payments, not deducted taxes)",
+        )
+        def get_account_history(
+            request: WSGIRequest,
+            owner_id: int,
+            character_id: int | None = None,
+        ):
+            """
+            Return the account history of the own account, or with
+            ``character_id`` of the account of that character (managers or
+            the owner of the character).
+            """
+            perms, owner = get_owner(request, owner_id)
+            if owner is None:
+                return 404, {"error": gettext("Owner not Found.")}
+            if perms is False:
+                return 403, {"error": gettext("Permission Denied.")}
+
+            if character_id is not None:
+                can_manage = get_owner(request, owner_id, manage=True)[0]
+                if not (
+                    can_manage or core.get_character_permissions(request, character_id)
+                ):
+                    return 403, {"error": gettext("Permission Denied.")}
+                entries = owner.account_history_model.objects.filter(
+                    Q(account__user__profile__main_character__character_id=character_id)
+                    | Q(
+                        account__user__character_ownerships__character__character_id=character_id
+                    ),
+                    account__owner=owner,
+                ).distinct()
+            else:
+                entries = owner.account_history_model.objects.filter(
+                    account__owner=owner, account__user=request.user
+                )
+
+            entries = entries.select_related("user__profile__main_character").order_by(
+                "-date", "-pk"
+            )[:10000]
+
+            return [_serialize_history_entry(entry) for entry in entries]
+
         @api.post(
             "owner/{owner_id}/account/{account_pk}/manage/add-payment/",
             response={
@@ -535,8 +637,17 @@ class PaymentsApiEndpoints:
                     )
 
                     payment.save()
+                    deposit_before = account.deposit
                     account.deposit += amount
                     account.save()
+                    account.history_entry(
+                        AccountHistoryType.PAYMENT_CREDITED,
+                        amount,
+                        deposit_before,
+                        user=request.user,
+                        payment=payment,
+                        comment=comment,
+                    ).save()
 
                     # Log the Payment Action
                     payment.transaction_log(

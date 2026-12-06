@@ -189,6 +189,22 @@ class PaymentCorporationSchema(PaymentSchema):
     character: CharacterSchema
 
 
+class AccountHistorySchema(Schema):
+    history_id: int
+    date: str
+    entry_type: str
+    entry_type_label: str
+    color: str
+    reason: str
+    reason_label: str
+    amount: int
+    deposit_before: int
+    deposit_after: int
+    payment_id: int | None = None
+    performed_by: str
+    comment: str
+
+
 class PaymentSystemSchema(Schema):
     account_id: int | None = None
     account: AccountSchema

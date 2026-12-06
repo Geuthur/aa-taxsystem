@@ -28,6 +28,7 @@ from taxsystem.managers.owner_manager import (
     CorporationUpdateStatusManager,
 )
 from taxsystem.models.base import (
+    AccountHistoryBaseModel,
     FilterBaseModel,
     FilterSetBaseModel,
     HistoryBaseModel,
@@ -148,6 +149,11 @@ class CorporationOwner(UpdateManagerMixin, models.Model):
     def account_model(self):
         """Return the Tax Account Model for this owner."""
         return CorporationPaymentAccount
+
+    @property
+    def account_history_model(self):
+        """Return the Account History Model for this owner."""
+        return CorporationAccountHistory
 
     @property
     def filterset_model(self):
@@ -374,6 +380,11 @@ class CorporationPaymentAccount(PaymentAccountBaseModel):
     )
 
     @property
+    def history_model(self):
+        """Return the Account History Model for this account."""
+        return CorporationAccountHistory
+
+    @property
     def is_main(self) -> bool:
         """Return True if the user's main character belongs to this corporation."""
         main_char = getattr(getattr(self.user, "profile", None), "main_character", None)
@@ -586,3 +597,27 @@ class CorporationGroup(models.Model):
 
     def __str__(self) -> str:
         return f"Corporation Group: {self.name}"
+
+
+class CorporationAccountHistory(AccountHistoryBaseModel):
+    """Model representing the history (ledger) of a corporation tax account."""
+
+    class Meta:
+        default_permissions = ()
+
+    account = models.ForeignKey(
+        CorporationPaymentAccount,
+        on_delete=models.CASCADE,
+        related_name="ts_history",
+        verbose_name=_("Account"),
+    )
+
+    payment = models.ForeignKey(
+        CorporationPayments,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("Payment"),
+        help_text=_("Payment that caused the entry"),
+    )
