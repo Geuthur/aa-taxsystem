@@ -1244,6 +1244,84 @@
         ]
       }
     },
+    "/taxsystem/api/owner/{owner_id}/account-history/": {
+      "get": {
+        "operationId": "taxsystem_api_payments_get_account_history",
+        "summary": "Get the account history (deductions, payments, not deducted taxes)",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "schema": {
+              "title": "Owner Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "character_id",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Character Id"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AccountHistorySchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the account history of the own account, or with\n``character_id`` of the account of that character (managers or\nthe owner of the character).",
+        "tags": [
+          "Payments"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
     "/taxsystem/api/owner/{owner_id}/account/{account_pk}/manage/add-payment/": {
       "post": {
         "operationId": "taxsystem_api_payments_add_payment",
@@ -4267,6 +4345,85 @@
           "payment_pool"
         ],
         "title": "TaxAccountSchema",
+        "type": "object"
+      },
+      "AccountHistorySchema": {
+        "properties": {
+          "history_id": {
+            "title": "History Id",
+            "type": "integer"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "entry_type": {
+            "title": "Entry Type",
+            "type": "string"
+          },
+          "entry_type_label": {
+            "title": "Entry Type Label",
+            "type": "string"
+          },
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "reason_label": {
+            "title": "Reason Label",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "deposit_before": {
+            "title": "Deposit Before",
+            "type": "integer"
+          },
+          "deposit_after": {
+            "title": "Deposit After",
+            "type": "integer"
+          },
+          "payment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Id"
+          },
+          "performed_by": {
+            "title": "Performed By",
+            "type": "string"
+          },
+          "comment": {
+            "title": "Comment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "date",
+          "entry_type",
+          "entry_type_label",
+          "color",
+          "reason",
+          "reason_label",
+          "amount",
+          "deposit_before",
+          "deposit_after",
+          "performed_by",
+          "comment"
+        ],
+        "title": "AccountHistorySchema",
         "type": "object"
       },
       "AddPaymentRequest": {

@@ -21,6 +21,7 @@ from taxsystem.managers.owner_manager import (
     AllianceUpdateStatusManager,
 )
 from taxsystem.models.base import (
+    AccountHistoryBaseModel,
     FilterBaseModel,
     FilterSetBaseModel,
     HistoryBaseModel,
@@ -184,6 +185,11 @@ class AllianceOwner(UpdateManagerMixin, models.Model):
         return AlliancePaymentAccount
 
     @property
+    def account_history_model(self):
+        """Return the Account History Model for this owner."""
+        return AllianceAccountHistory
+
+    @property
     def filterset_model(self):
         """Return the Filter Set Model for this owner."""
         return AllianceFilterSet
@@ -234,6 +240,11 @@ class AlliancePaymentAccount(PaymentAccountBaseModel):
         on_delete=models.CASCADE,
         related_name="ts_alliance_tax_accounts",
     )
+
+    @property
+    def history_model(self):
+        """Return the Account History Model for this account."""
+        return AllianceAccountHistory
 
     @property
     def is_main(self) -> bool:
@@ -440,3 +451,27 @@ class AllianceGroup(models.Model):
 
     def __str__(self) -> str:
         return f"Alliance Group: {self.name}"
+
+
+class AllianceAccountHistory(AccountHistoryBaseModel):
+    """Model representing the history (ledger) of a alliance tax account."""
+
+    class Meta:
+        default_permissions = ()
+
+    account = models.ForeignKey(
+        AlliancePaymentAccount,
+        on_delete=models.CASCADE,
+        related_name="ts_history",
+        verbose_name=_("Account"),
+    )
+
+    payment = models.ForeignKey(
+        AlliancePayments,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("Payment"),
+        help_text=_("Payment that caused the entry"),
+    )

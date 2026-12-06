@@ -407,6 +407,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/taxsystem/api/owner/{owner_id}/account-history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the account history (deductions, payments, not deducted taxes)
+         * @description Return the account history of the own account, or with
+         *     ``character_id`` of the account of that character (managers or
+         *     the owner of the character).
+         */
+        get: operations["taxsystem_api_payments_get_account_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/taxsystem/api/owner/{owner_id}/account/{account_pk}/manage/add-payment/": {
         parameters: {
             query?: never;
@@ -1490,6 +1512,35 @@ export interface components {
             /** Payment Pool */
             payment_pool: number;
         };
+        /** AccountHistorySchema */
+        AccountHistorySchema: {
+            /** History Id */
+            history_id: number;
+            /** Date */
+            date: string;
+            /** Entry Type */
+            entry_type: string;
+            /** Entry Type Label */
+            entry_type_label: string;
+            /** Color */
+            color: string;
+            /** Reason */
+            reason: string;
+            /** Reason Label */
+            reason_label: string;
+            /** Amount */
+            amount: number;
+            /** Deposit Before */
+            deposit_before: number;
+            /** Deposit After */
+            deposit_after: number;
+            /** Payment Id */
+            payment_id?: number | null;
+            /** Performed By */
+            performed_by: string;
+            /** Comment */
+            comment: string;
+        };
         /** AddPaymentRequest */
         AddPaymentRequest: {
             /** Amount */
@@ -2497,6 +2548,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaymentCorporationSchema"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+        };
+    };
+    taxsystem_api_payments_get_account_history: {
+        parameters: {
+            query?: {
+                character_id?: number | null;
+            };
+            header?: never;
+            path: {
+                owner_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountHistorySchema"][];
                 };
             };
             /** @description Forbidden */

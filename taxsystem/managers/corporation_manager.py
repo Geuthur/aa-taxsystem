@@ -11,9 +11,11 @@ from allianceauth.authentication.models import User, UserProfile
 # AA TaxSystem
 from taxsystem.app_settings import TAXSYSTEM_BULK_BATCH_SIZE
 from taxsystem.decorators import log_timing
+from taxsystem.managers.account_history import process_payment_deadlines
 from taxsystem.managers.general import GeneralManager
 from taxsystem.models.general import EveEntity
 from taxsystem.models.helpers.textchoices import (
+    AccountHistoryType,
     AccountStatus,
     PaymentActions,
     PaymentRequestStatus,
@@ -102,11 +104,20 @@ class CorporationAccountManager(models.Manager["PaymentAccountContext"]):
                         payment.reviser = "System"
 
                         # Update payment pool for user
-                        self.filter(owner=owner, user=payment.account.user).update(
-                            deposit=payment.account.deposit + payment.amount
-                        )
+                        account = self.select_for_update().get(pk=payment.account_id)
+                        deposit_before = account.deposit
+                        account.deposit += payment.amount
+                        account.save(update_fields=["deposit"])
 
                         payment.save()
+
+                        account.history_entry(
+                            AccountHistoryType.PAYMENT_CREDITED,
+                            payment.amount,
+                            deposit_before,
+                            payment=payment,
+                            comment=PaymentSystemText.AUTOMATIC,
+                        ).save()
 
                         CorporationPaymentHistory(
                             user=payment.account.user,
@@ -316,12 +327,20 @@ class CorporationAccountManager(models.Manager["PaymentAccountContext"]):
         Args:
             tax_account (CorporationPaymentAccount): The tax account to reset.
         """
+        deposit_before = tax_account.deposit
         tax_account.status = AccountStatus.ACTIVE
         tax_account.notice = None
         tax_account.deposit = 0
         # First Period is free
         tax_account.last_paid = timezone.now()
         tax_account.save()
+        if deposit_before:
+            tax_account.history_entry(
+                AccountHistoryType.ACCOUNT_RESET,
+                abs(deposit_before),
+                deposit_before,
+                comment="Account reset after rejoining",
+            ).save()
         logger.info(
             "Reset Tax Account %s",
             tax_account.name,
@@ -363,26 +382,12 @@ class CorporationAccountManager(models.Manager["PaymentAccountContext"]):
             owner.name,
         )
 
-        tax_accounts = self.filter(owner=owner, status=AccountStatus.ACTIVE)
+        items, history = process_payment_deadlines(self, owner)
 
-        items = []
-        for account in tax_accounts:
-            # Skip accounts that belong to any tax-free group
-            if account.is_tax_free:
-                continue
-
-            # Check if the account is due for a payment
-            if account.last_paid is None:
-                # First Period is free
-                account.last_paid = timezone.now()
-
-            # If this is the first period, set the last_paid to now without deducting tax
-            if timezone.now() - account.last_paid >= timezone.timedelta(
-                days=owner.tax_period
-            ):
-                account.deposit -= owner.tax_amount
-                account.last_paid = timezone.now()
-            items.append(account)
+        if history:
+            owner.account_history_model.objects.bulk_create(
+                history, batch_size=TAXSYSTEM_BULK_BATCH_SIZE
+            )
 
         if not items:
             logger.debug("No new payment deadlines for: %s", owner.name)

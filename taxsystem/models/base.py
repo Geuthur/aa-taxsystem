@@ -17,6 +17,8 @@ from allianceauth.groupmanagement.models import AuthGroup
 # AA TaxSystem
 from taxsystem import app_settings
 from taxsystem.models.helpers.textchoices import (
+    AccountHistoryReason,
+    AccountHistoryType,
     AccountStatus,
     FilterMatchType,
     PaymentActions,
@@ -166,6 +168,40 @@ class PaymentAccountBaseModel(models.Model):
 
     def get_payment_status(self) -> str:
         return self.get_status_display()
+
+    @property
+    def history_model(self):
+        """Return the Account History Model for this account."""
+        raise NotImplementedError("history_model must be implemented in subclass")
+
+    # pylint: disable=too-many-arguments
+    def history_entry(
+        self,
+        entry_type: AccountHistoryType,
+        amount,
+        deposit_before,
+        *,
+        reason: AccountHistoryReason = AccountHistoryReason.DEFAULT,
+        user: User | None = None,
+        payment=None,
+        comment: str = "",
+    ):
+        """
+        Return an unsaved account history entry for this account.
+
+        The current deposit of the account is used as balance after the entry.
+        """
+        return self.history_model(
+            account=self,
+            entry_type=entry_type,
+            reason=reason,
+            amount=amount,
+            deposit_before=deposit_before,
+            deposit_after=self.deposit,
+            user=user,
+            payment=payment,
+            comment=comment,
+        )
 
     def get_alt_ids(self) -> list[int]:
         ownerships = self.user.character_ownerships.all()
@@ -406,3 +442,80 @@ class HistoryBaseModel(models.Model):
 
     def __str__(self):
         return f"{self.date}: {self.user} - {self.action} - {self.comment}"
+
+
+class AccountHistoryBaseModel(models.Model):
+    """
+    Basemodel for the Account History (ledger of a tax account).
+
+    Every change of the deposit (tax deduction, credited or reversed payment,
+    reset) is logged with the balance before and after. Due taxes that were
+    not deducted (tax-free group, inactive or deactivated account) are logged
+    without changing the balance.
+    """
+
+    class Meta:
+        abstract = True
+        default_permissions = ()
+
+    date = models.DateTimeField(
+        default=timezone.now,
+        db_index=True,
+        verbose_name=_("Date"),
+    )
+
+    entry_type = models.CharField(
+        max_length=20,
+        choices=AccountHistoryType.choices,
+        verbose_name=_("Type"),
+    )
+
+    reason = models.CharField(
+        max_length=20,
+        choices=AccountHistoryReason.choices,
+        blank=True,
+        default=AccountHistoryReason.DEFAULT,
+        verbose_name=_("Reason"),
+        help_text=_("Reason why a due tax was not deducted"),
+    )
+
+    amount = models.DecimalField(
+        max_digits=16,
+        decimal_places=0,
+        verbose_name=_("Amount"),
+        help_text=_("Amount in ISK (always positive, the type defines the direction)"),
+    )
+
+    deposit_before = models.DecimalField(
+        max_digits=16,
+        decimal_places=0,
+        verbose_name=_("Balance before"),
+    )
+
+    deposit_after = models.DecimalField(
+        max_digits=16,
+        decimal_places=0,
+        verbose_name=_("Balance after"),
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("User"),
+        help_text=_("User that performed the action, empty for the system"),
+    )
+
+    comment = models.TextField(
+        blank=True,
+        default="",
+        verbose_name=_("Comment"),
+    )
+
+    def __str__(self):
+        return (
+            f"{self.date}: {self.entry_type} {self.amount} ISK "
+            f"({self.deposit_before} -> {self.deposit_after})"
+        )

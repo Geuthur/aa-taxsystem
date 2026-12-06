@@ -1,13 +1,14 @@
 // React
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 // Third Party
 import { useQueryClient } from "@tanstack/react-query";
 import { BaseModal, BaseTable, ModalSize } from "aa-geuthur-react";
-import { Image } from "react-bootstrap";
+import { Image, Nav } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 // AA TaxSystem
+import { accountHistoryQueryKeys } from "@/Api/calls/accountHistory";
 import { dashboardQueryKeys } from "@/Api/calls/dashboard";
 import { membersQueryKeys } from "@/Api/calls/members";
 import { paymentsQueryKeys } from "@/Api/calls/payments";
@@ -15,6 +16,7 @@ import { taxAccountsQueryKeys } from "@/Api/calls/taxAccounts";
 import type { components } from "@/Api/OpenApi";
 import { useMemberPayments } from "@/Components/OwnerManage/Hooks";
 import {
+  AccountHistoryTable,
   PaymentActionButtons,
   PaymentActionModals,
 } from "@/Components/Payments";
@@ -42,6 +44,7 @@ export function MemberPaymentsModal({
 }: MemberPaymentsModalProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<"payments" | "history">("payments");
 
   const { data: payments, isLoading, isError } = useMemberPayments(ownerId, characterId, show);
 
@@ -49,6 +52,9 @@ export function MemberPaymentsModal({
     if (characterId) {
       queryClient.invalidateQueries({
         queryKey: membersQueryKeys.payments(ownerId, characterId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: accountHistoryQueryKeys.history(ownerId, characterId),
       });
     }
     queryClient.invalidateQueries({ queryKey: taxAccountsQueryKeys.accounts(ownerId) });
@@ -122,7 +128,21 @@ export function MemberPaymentsModal({
         }
         bodyClassName="aa-panel"
       >
-        {isError ? (
+        <Nav variant="tabs" className="mb-3">
+          <Nav.Item>
+            <Nav.Link active={activeTab === "payments"} onClick={() => setActiveTab("payments")}>
+              {t("Payments")}
+            </Nav.Link>
+          </Nav.Item>
+          <Nav.Item>
+            <Nav.Link active={activeTab === "history"} onClick={() => setActiveTab("history")}>
+              {t("Account History")}
+            </Nav.Link>
+          </Nav.Item>
+        </Nav>
+        {activeTab === "history" ? (
+          <AccountHistoryTable ownerId={ownerId} characterId={characterId} enabled={show} />
+        ) : isError ? (
           <div className="p-4 text-center text-danger">
             {t("Failed to load member payments.")}
           </div>
