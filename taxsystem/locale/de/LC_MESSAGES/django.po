@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "taxsystem/\n"
 "POT-Creation-Date: 2026-11-24 10:18+0100\n"
-"PO-Revision-Date: 2026-11-23 12:03+0000\n"
+"PO-Revision-Date: 2026-12-06 08:26+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: German <https://weblate.geuthur.de/projects/allianceauth/aa-"
 "taxsystem/de/>\n"
@@ -163,7 +163,7 @@ msgid "Permission Denied."
 msgstr "Zugriff verweigert."
 
 msgid "Member not Found."
-msgstr ""
+msgstr "Mitglied nicht gefunden."
 
 #, python-brace-format
 msgid "Member {member} deleted - {reason}"
@@ -312,7 +312,7 @@ msgstr ""
 
 #, python-brace-format
 msgid "Unknown action '{action}'."
-msgstr ""
+msgstr "Unbekannte Aktion '{action}'."
 
 msgid "Payment not Found."
 msgstr "Zahlung nicht gefunden."
@@ -334,7 +334,7 @@ msgid "Custom Payment Added: {comment}"
 msgstr "Benutzerdefinierte Zahlung hinzugefügt: {comment}"
 
 msgid "Account not Found."
-msgstr ""
+msgstr "Konto nicht gefunden."
 
 msgid "No payment IDs provided."
 msgstr "Keine Zahlungs-IDs angegeben."
