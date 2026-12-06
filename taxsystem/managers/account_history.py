@@ -23,7 +23,6 @@ if TYPE_CHECKING:
 
 # Statuses for which a due tax is logged as "not deducted"
 NOT_DEDUCTED_STATUS_REASONS = {
-    AccountStatus.INACTIVE: AccountHistoryReason.INACTIVE,
     AccountStatus.DEACTIVATED: AccountHistoryReason.DEACTIVATED,
 }
 
@@ -42,9 +41,9 @@ def process_payment_deadlines(manager, owner):
     Deduct due taxes and build the account history entries.
 
     Active accounts that are not tax-free get the tax deducted once per tax
-    period (as before). For tax-free, inactive and deactivated accounts a
+    period (as before). For tax-free and manually deactivated accounts a
     "not deducted" entry is logged once per tax period, without changing the
-    account. Missing accounts are ignored.
+    account. Inactive (alt only) and missing accounts are ignored.
 
     Args:
         manager: The account manager (Corporation or Alliance).

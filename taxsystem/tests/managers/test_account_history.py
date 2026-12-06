@@ -97,17 +97,14 @@ class TestCorporationAccountHistory(AuthTestCase):
         account.refresh_from_db()
         self.assertEqual(account.deposit, 1500)
 
-    def test_inactive_and_deactivated_accounts_should_log_their_reason(self):
+    def test_only_deactivated_accounts_should_log_their_reason(self):
         inactive = self._account(status=AccountStatus.INACTIVE, last_paid=None)
         deactivated = self._account(status=AccountStatus.DEACTIVATED)
         missing = self._account(status=AccountStatus.MISSING)
 
         self.owner.update_deadlines(force_refresh=False)
 
-        self.assertEqual(
-            CorporationAccountHistory.objects.get(account=inactive).reason,
-            AccountHistoryReason.INACTIVE,
-        )
+        self.assertFalse(CorporationAccountHistory.objects.filter(account=inactive))
         self.assertEqual(
             CorporationAccountHistory.objects.get(account=deactivated).reason,
             AccountHistoryReason.DEACTIVATED,
@@ -135,7 +132,9 @@ class TestCorporationAccountHistory(AuthTestCase):
         )
 
     def test_not_deducted_should_wait_for_the_period_after_last_paid(self):
-        account = self._account(status=AccountStatus.INACTIVE, last_paid=_days_ago(5))
+        account = self._account(
+            status=AccountStatus.DEACTIVATED, last_paid=_days_ago(5)
+        )
 
         self.owner.update_deadlines(force_refresh=False)
 
@@ -145,12 +144,12 @@ class TestCorporationAccountHistory(AuthTestCase):
         self.owner.tax_amount = 0
         self.owner.save()
         active = self._account()
-        inactive = self._account(status=AccountStatus.INACTIVE)
+        deactivated = self._account(status=AccountStatus.DEACTIVATED)
 
         self.owner.update_deadlines(force_refresh=False)
 
         self.assertFalse(
-            CorporationAccountHistory.objects.filter(account__in=[active, inactive])
+            CorporationAccountHistory.objects.filter(account__in=[active, deactivated])
         )
 
     def test_automatic_payment_should_log_credit(self):
@@ -201,7 +200,7 @@ class TestCorporationAccountHistory(AuthTestCase):
 class TestAllianceAccountHistory(AuthTestCase):
     """Test the account history of alliance tax accounts."""
 
-    def test_deadlines_should_log_deduction_and_not_deducted(self):
+    def test_deadlines_should_log_deduction_and_deactivated(self):
         owner = AllianceOwnerFactory(user=self.user, tax_amount=1000, tax_period=30)
         active = AllianceTaxAccountFactory(
             name="active",
@@ -212,11 +211,11 @@ class TestAllianceAccountHistory(AuthTestCase):
             last_paid=_days_ago(31),
         )
         other = UserMainFactory()
-        inactive = AllianceTaxAccountFactory(
-            name="inactive",
+        deactivated = AllianceTaxAccountFactory(
+            name="deactivated",
             owner=owner,
             user=other,
-            status=AccountStatus.INACTIVE,
+            status=AccountStatus.DEACTIVATED,
             deposit=0,
             last_paid=None,
         )
@@ -227,6 +226,6 @@ class TestAllianceAccountHistory(AuthTestCase):
         self.assertEqual(entry.entry_type, AccountHistoryType.TAX_DEDUCTED)
         self.assertEqual(entry.deposit_before, 0)
         self.assertEqual(entry.deposit_after, -1000)
-        entry = AllianceAccountHistory.objects.get(account=inactive)
+        entry = AllianceAccountHistory.objects.get(account=deactivated)
         self.assertEqual(entry.entry_type, AccountHistoryType.TAX_NOT_DEDUCTED)
-        self.assertEqual(entry.reason, AccountHistoryReason.INACTIVE)
+        self.assertEqual(entry.reason, AccountHistoryReason.DEACTIVATED)

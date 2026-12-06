@@ -114,7 +114,6 @@ class AccountHistoryReason(models.TextChoices):
 
     DEFAULT = "", ""
     TAX_FREE = "tax_free", _("Tax-free group")
-    INACTIVE = "inactive", _("Account inactive")
     DEACTIVATED = "deactivated", _("Account deactivated")
 
 
