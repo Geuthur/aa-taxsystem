@@ -19,7 +19,7 @@ import type { components } from "@/Api/OpenApi";
 import { SearchInput } from "@/Components/Base/SearchInput";
 import { useAccountActions, useTaxAccounts } from "@/Components/OwnerManage/Hooks";
 import { MemberPaymentsModal } from "@/Components/OwnerManage/Modals/MemberPaymentsModal";
-import { getAccountColumns, isAccountUnpaid } from "@/Components/Tables";
+import { balanceClass, getAccountColumns, isAccountUnpaid } from "@/Components/Tables";
 import { useTableSearchState } from "@/Hooks/useTaxsystemState";
 
 interface AccountsTabProps {
@@ -263,7 +263,9 @@ export function AccountsTab({ ownerId }: AccountsTabProps) {
               <div className="fw-semibold text-light">{paymentAccount.account?.character_name}</div>
               <div className="small text-muted">
                 {t("Current Balance")}:{" "}
-                <span className="text-info">{formatCompactNumber(Number(paymentAccount.deposit || 0), "ISK")}</span>
+                <span className={balanceClass(Number(paymentAccount.deposit || 0))}>
+                  {formatCompactNumber(Number(paymentAccount.deposit || 0), "ISK")}
+                </span>
               </div>
             </div>
           </div>

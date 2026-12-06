@@ -7,6 +7,7 @@ import { Badge, Button, ButtonGroup } from "react-bootstrap";
 
 // AA TaxSystem
 import type { components } from "@/Api/OpenApi";
+import { balanceClass } from "@/Components/Tables/balance";
 
 export type AccountRow = components["schemas"]["PaymentSystemSchema"];
 
@@ -93,7 +94,7 @@ export function getAccountColumns({
       cell: ({ getValue }) => {
         const val = Number(getValue() || 0);
         return (
-          <span className={`fw-mono ${val < 0 ? "text-danger" : "text-light"}`}>
+          <span className={`fw-mono ${balanceClass(val)}`}>
             {formatCompactNumber(val, "ISK")}
           </span>
         );
