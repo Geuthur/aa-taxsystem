@@ -379,5 +379,11 @@
   "Alts": "Alts",
   "Administration": "Verwaltung",
   "Filter owners by type": "Eigentümer nach Typ filtern",
-  "Tax-Free": "Steuerfrei"
+  "Tax-Free": "Steuerfrei",
+  "Account History": "Kontoverlauf",
+  "No account history found.": "Kein Kontoverlauf gefunden.",
+  "Balance Before": "Stand vorher",
+  "Balance After": "Stand nachher",
+  "Details": "Details",
+  "By": "Von"
 }
