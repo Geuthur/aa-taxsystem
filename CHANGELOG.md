@@ -43,6 +43,7 @@ Section Order:
 
 ### Changed
 
+- Account balance is green when positive, red when negative and neutral at zero (account overview, tax accounts, account history)
 - Frontend: aa-geuthur-react 2.0.0
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7

@@ -13,6 +13,7 @@ import type { components } from "@/Api/OpenApi";
 import { useUserAccounts } from "@/Components/AccountOverview/Hooks";
 import { SearchInput } from "@/Components/Base/SearchInput";
 import { OwnerTypeFilter } from "@/Components/Overview/OwnerTypeFilter";
+import { balanceClass } from "@/Components/Tables";
 import { useStatusFilterState, useTableSearchState } from "@/Hooks/useTaxsystemState";
 
 type UserAccount = components["schemas"]["UserAccountSchema"];
@@ -206,7 +207,7 @@ export function AccountOverviewPage() {
                             <Wallet size={14} />
                             <span>{t("Current Balance")}</span>
                           </div>
-                          <div className={`fs-5 fw-mono ${account.deposit > 0 ? "text-success" : "text-light"}`}>
+                          <div className={`fs-5 fw-mono ${balanceClass(account.deposit)}`}>
                             {formatCompactNumber(account.deposit, "ISK")}
                           </div>
                         </div>
