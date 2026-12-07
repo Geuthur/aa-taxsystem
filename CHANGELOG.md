@@ -43,6 +43,7 @@ Section Order:
 
 ### Changed
 
+- README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
 - Account balance is green when positive, red when negative and neutral at zero (account overview, tax accounts, account history)
 - Frontend: aa-geuthur-react 2.0.0
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
