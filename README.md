@@ -97,7 +97,7 @@ CELERYBEAT_SCHEDULE["AA Taxsystem :: Sent out Notification"] = {
 ### 4. Migrate and collect static files
 
 ```shell
-python manage.py migrate
+python manage.py migrate taxsystem
 python manage.py collectstatic --noinput
 ```
 
@@ -182,7 +182,7 @@ TAXSYSTEM_STALE_TYPES = {
 
 ```shell
 pip install -U aa-taxsystem
-python manage.py migrate
+python manage.py migrate taxsystem
 python manage.py collectstatic --noinput
 ```
 
