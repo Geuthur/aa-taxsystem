@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Removed
+
+- Unused `enabled` state of filter sets and its `switch-filter` API endpoint
+
 ### Added
 
 - Account history per tax account: every tax deduction, credited or reversed payment and reset with the balance before and after

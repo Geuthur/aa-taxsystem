@@ -1945,75 +1945,6 @@
         ]
       }
     },
-    "/taxsystem/api/owner/{owner_id}/filter-set/{filterset_pk}/manage/switch-filter/": {
-      "post": {
-        "operationId": "taxsystem_api_filters_switch_filter_set",
-        "summary": "Switch Filter Set",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner_id",
-            "schema": {
-              "title": "Owner Id",
-              "type": "integer"
-            },
-            "required": true
-          },
-          {
-            "in": "path",
-            "name": "filterset_pk",
-            "schema": {
-              "title": "Filterset Pk",
-              "type": "integer"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "title": "Response",
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorSchema"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorSchema"
-                }
-              }
-            }
-          }
-        },
-        "description": "Handle an Request to Switch a Filter Set.\n\nThis Endpoint handle an Request to switching a filter set from an associated owner depending on its current state.\nIt validates the request, checks permissions, and toggles the enabled state of the according filter set.\n\nArgs:\n    request (WSGIRequest): The HTTP request object.\n    owner_id (int): The ID of the owner whose filter set is to be retrieved.\n    filter_pk (int): The ID of the filter set to be switched.\nReturns:\n    dict: A dictionary containing the success status and message.",
-        "tags": [
-          "Filter Management"
-        ],
-        "security": [
-          {
-            "SessionAuth": []
-          }
-        ]
-      }
-    },
     "/taxsystem/api/owner/{owner_id}/filter-set/create/": {
       "post": {
         "operationId": "taxsystem_api_filters_create_filter_set",
@@ -4648,17 +4579,12 @@
           "description": {
             "title": "Description",
             "type": "string"
-          },
-          "enabled": {
-            "title": "Enabled",
-            "type": "boolean"
           }
         },
         "required": [
           "owner_id",
           "name",
-          "description",
-          "enabled"
+          "description"
         ],
         "title": "FilterSetModelSchema",
         "type": "object"

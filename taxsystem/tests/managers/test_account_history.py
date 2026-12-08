@@ -154,7 +154,7 @@ class TestCorporationAccountHistory(AuthTestCase):
 
     def test_automatic_payment_should_log_credit(self):
         account = self._account(user=self.user, deposit=200, last_paid=_days_ago(5))
-        filter_set = CorporationFilterSetFactory(owner=self.owner, enabled=True)
+        filter_set = CorporationFilterSetFactory(owner=self.owner)
         CorporationFilterFactory(
             filter_set=filter_set,
             filter_type="amount",

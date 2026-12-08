@@ -383,20 +383,9 @@ class FilterSetBaseModel(models.Model):
 
     name = models.CharField(max_length=100, unique=True)
     description = models.CharField(max_length=255, blank=True)
-    enabled = models.BooleanField(default=True)
 
     def __str__(self):
         return self.name
-
-    @property
-    def is_active(self) -> bool:
-        return self.enabled
-
-    @property
-    def is_active_html(self) -> mark_safe:
-        if self.enabled:
-            return mark_safe('<i class="fa-solid fa-check"></i>')
-        return mark_safe('<i class="fa-solid fa-times"></i>')
 
     def filter(
         self, payments: models.QuerySet  # pylint: disable=unused-argument

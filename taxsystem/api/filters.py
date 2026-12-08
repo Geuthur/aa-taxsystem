@@ -77,7 +77,6 @@ class FilterApiEndpoints:
                         owner_id=filter_obj.filter_set.owner.pk,
                         name=filter_obj.filter_set.name,
                         description=filter_obj.filter_set.description,
-                        enabled=filter_obj.filter_set.enabled,
                     ),
                     filter_type=filter_obj.filter_type,
                     filter_type_display=str(filter_obj.get_filter_type_display()),
@@ -193,7 +192,6 @@ class FilterApiEndpoints:
                     owner_id=filter_set.owner.pk,
                     name=filter_set.name,
                     description=filter_set.description,
-                    enabled=filter_set.enabled,
                 )
                 response_filter_list.append(response_filter)
 
@@ -258,65 +256,6 @@ class FilterApiEndpoints:
                 owner=owner,
                 target=ActionType.FILTER_SET,
                 action=AdminActions.DELETE,
-                comment=msg,
-            ).save()
-
-            # Return success response
-            return 200, {"success": True, "message": msg}
-
-        @api.post(
-            "owner/{owner_id}/filter-set/{filterset_pk}/manage/switch-filter/",
-            response={200: dict, 403: ErrorSchema, 404: ErrorSchema},
-            tags=self.tags,
-        )
-        def switch_filter_set(request: WSGIRequest, owner_id: int, filterset_pk: int):
-            """
-            Handle an Request to Switch a Filter Set.
-
-            This Endpoint handle an Request to switching a filter set from an associated owner depending on its current state.
-            It validates the request, checks permissions, and toggles the enabled state of the according filter set.
-
-            Args:
-                request (WSGIRequest): The HTTP request object.
-                owner_id (int): The ID of the owner whose filter set is to be retrieved.
-                filter_pk (int): The ID of the filter set to be switched.
-            Returns:
-                dict: A dictionary containing the success status and message.
-            """
-            # pylint: disable=duplicate-code
-            perms, owner = get_owner(request, owner_id, manage=True)
-
-            # Check if owner exists
-            if owner is None:
-                return 404, {"error": gettext("Owner not Found.")}
-
-            # Check permissions
-            if perms is False:
-                return 403, {"error": gettext("Permission Denied.")}
-
-            # Check if filter set exists
-            filter_set = owner.filterset_model.objects.filter(
-                owner=owner, pk=filterset_pk
-            ).first()
-            if not filter_set:
-                return 404, {"error": gettext("Filter set not found.")}
-
-            # Toggle the filter set enabled state
-            filter_set.enabled = not filter_set.enabled
-            filter_set.save()
-
-            # Create log message
-            msg = format_lazy(
-                _("{filter_set} switched to {enabled}"),
-                filter_set=filter_set,
-                enabled=filter_set.enabled,
-            )
-            # Log the change in Admin History
-            owner.admin_log_model(
-                user=request.user,
-                owner=owner,
-                target=ActionType.FILTER_SET,
-                action=AdminActions.CHANGE,
                 comment=msg,
             ).save()
 

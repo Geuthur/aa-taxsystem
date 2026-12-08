@@ -293,7 +293,6 @@ class CorporationFilterSetFactory(
 
     name = factory.Faker("catch_phrase")
     description = factory.Faker("sentence")
-    enabled = factory.fuzzy.FuzzyChoice([True, False])
 
 
 class AllianceFilterSetFactory(
@@ -309,7 +308,6 @@ class AllianceFilterSetFactory(
 
     name = factory.Faker("catch_phrase")
     description = factory.Faker("sentence")
-    enabled = factory.fuzzy.FuzzyChoice([True, False])
 
 
 class CorporationFilterFactory(

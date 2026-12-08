@@ -3,7 +3,7 @@ import { renderTooltip } from "aa-geuthur-react";
 import type { BaseColumnDef } from "aa-geuthur-react";
 import type { TFunction } from "i18next";
 import { ArrowRight, Trash2 } from "lucide-react";
-import { Badge, Button, ButtonGroup } from "react-bootstrap";
+import { Button, ButtonGroup } from "react-bootstrap";
 
 // AA TaxSystem
 import type { components } from "@/Api/OpenApi";
@@ -52,17 +52,6 @@ export function getFilterSetColumns({
       id: "description",
       header: t("Description"),
       accessorKey: "description",
-    },
-    {
-      id: "enabled",
-      header: t("Status"),
-      accessorKey: "enabled",
-      cell: ({ getValue }) =>
-        getValue() ? (
-          <Badge bg="success">{t("Enabled")}</Badge>
-        ) : (
-          <Badge bg="secondary">{t("Disabled")}</Badge>
-        ),
     },
     {
       id: "actions",
