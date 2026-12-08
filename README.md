@@ -64,7 +64,7 @@ ______________________________________________________________________
 ## 📦 Installation
 
 > [!IMPORTANT]
-> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14.
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14.
 > AA Tax System also needs [django-esi](https://pypi.org/project/django-esi/) 9 or newer and [django-ninja](https://pypi.org/project/django-ninja/); both are installed automatically.
 
 ### 1. Install the package

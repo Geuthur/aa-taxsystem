@@ -32,7 +32,7 @@ dynamic = [
     "version",
 ]
 dependencies = [
-    "allianceauth>=5.2",
+    "allianceauth>=5.5",
     "django-esi>=9",
     "django-ninja>=1.5,<2",
 ]
