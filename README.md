@@ -1,120 +1,121 @@
-# Tax System module for AllianceAuth.<a name="tax-system-module-for-allianceauth"></a>
+<div align="center">
 
-![Release](https://img.shields.io/pypi/v/aa-taxsystem?label=release)
-![Licence](https://img.shields.io/github/license/geuthur/aa-taxsystem)
-![Python](https://img.shields.io/pypi/pyversions/aa-taxsystem)
-![Django](https://img.shields.io/pypi/frameworkversions/django/aa-taxsystem.svg?label=django)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-taxsystem/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-taxsystem/master)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Tests](https://github.com/Geuthur/aa-taxsystem/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-taxsystem/actions/workflows/autotester.yml)
+# 💰 AA Tax System
+
+**Corporation and Alliance tax tracking for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+Track member payments from the corporation wallet, approve them automatically with filters or by hand, and see at a glance who has paid.
+
+[![Release](https://img.shields.io/pypi/v/aa-taxsystem?label=release)](https://pypi.org/project/aa-taxsystem/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-taxsystem)](https://pypi.org/project/aa-taxsystem/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-taxsystem.svg?label=django)](https://pypi.org/project/aa-taxsystem/)
+[![License](https://img.shields.io/github/license/geuthur/aa-taxsystem)](LICENSE)
+<br>
+[![Checks](https://github.com/Geuthur/aa-taxsystem/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-taxsystem/actions/workflows/autotester.yml)
 [![codecov](https://codecov.io/gh/Geuthur/aa-taxsystem/graph/badge.svg?token=IGpkrAuv42)](https://codecov.io/gh/Geuthur/aa-taxsystem)
-[![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-memberaudit-doctrine-checker/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-taxsystem/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-taxsystem/master)
+[![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-taxsystem/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 [![Discord](https://img.shields.io/discord/337275567487320064?label=discord)](https://discord.gg/WrHzA4rnxA)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
+[Features](#-features) · [Screenshots](#-screenshots) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
 
-A Tax System for Corporation to Monitor Payments like Renting Tax, etc.
+![Administration](https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/administration.png)
+
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
+## ✨ Features
 
-- [Features](#features)
-- [Upcoming](#upcoming)
-- [Screenshots](#screenshots)
-- [Installation](#installation)
-  - [Step 1 - Install the Package](#step-1---install-the-package)
-  - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-  - [Step 3 - Add the Scheduled Tasks](#step-3---add-the-scheduled-tasks)
-  - [Step 3.1 - (Optional) Add own Logger File](#step-31---optional-add-own-logger-file)
-  - [Step 4 - Migration to AA](#step-4---migration-to-aa)
-  - [Step 5 - Setting up Permissions](#step-5---setting-up-permissions)
-  - [Step 6 - (Optional) Setting up Compatibilies](#step-6---optional-setting-up-compatibilies)
-- [Documentation](#documentation)
-- [Translations](#translations)
-- [Contributing](#contributing)
+|     | Area                | What you get                                                                                                                                     |
+| :-: | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🏢  | **Owners**          | Corporations and alliances, each with a fixed tax amount and tax period (days), wallet divisions and an update status per data section           |
+| 💳  | **Payments**        | Payments are read from the corporation wallet journal. Filter sets (amount or reason, exact or contains) approve matching payments automatically |
+| ✅  | **Approval**        | Payments without a matching filter wait for a reviewer: approve, reject or undo. Custom payments can be added to a tax account by hand           |
+| 🧾  | **Tax accounts**    | Per member: status (active, inactive, deactivated, missing), deposit, paid or unpaid, next due date and a history of deductions and payments     |
+| 👥  | **Members**         | Registered and unregistered members, alts, members who left (missing), removal of missing members                                                |
+| 🆓  | **Tax-free groups** | Alliance Auth groups whose members are not taxed                                                                                                 |
+| 📜  | **History**         | Log of changes made in the administration                                                                                                        |
 
-<!-- mdformat-toc end -->
+**Everywhere**
 
-## Features<a name="features"></a>
+- 🔔 Notification for members with an unpaid tax, in Alliance Auth and by Discord direct message (with `aadiscordbot` or `discordproxy`)
+- 🔕 Per-user setting to disable all notifications
+- 🔄 Update status for every section, manual refresh from the frontend
+- 🧭 Administration with all registered corporations and alliances
+- 🌍 Translated into several languages via Weblate
 
-- **Multi-Owner Support**: Manage both Corporations and Alliances
-- **Corporation & Alliance Tax System**
-  - Statistics
-    - Owner Information
-    - Payments
-    - Tax Accounts
-    - Division Information
-    - Update Status
-  - Member Tracking
-    - Check Member is registered in Auth
-    - Check Member is Alt Char
-    - Report members as missing if they leave the corporation/alliance
-  - Payment System
-    - Allocate User from Member Tracking
-    - Automatic Payment Tracking
-    - Automatic Payment Approval via Filters
-    - Filtering Amount, Reason, Date
-  - Payments
-    - Track Payments that meets filters
-    - Manual approval workflow for unfiltered payments
-  - Log System
-    - Logs Actions from Administration Section
-    - Payment history tracking
-  - Notification
-    - Discord Notification
+## 📸 Screenshots
 
-## Upcoming<a name="upcoming"></a>
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/payments.png" alt="Payments" width="400"><br><b>Payments</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/paymentdetails.png" alt="Payment Details" width="400"><br><b>Payment details</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/filters.png" alt="Tax Filters" width="400"><br><b>Tax filters</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/taxfree.png" alt="Tax-free Groups" width="400"><br><b>Tax-free groups</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/administrationpaymentaccount.png" alt="Payment History of an Account" width="400"><br><b>Payment history of an account</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/adminhistory.png" alt="Administration History" width="400"><br><b>Administration history</b></td>
+  </tr>
+</table>
 
-- Data export functionality
+## 📦 Installation
 
-## Screenshots<a name="screenshots"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14.
+> AA Tax System also needs [django-esi](https://pypi.org/project/django-esi/) 9 or newer and [django-ninja](https://pypi.org/project/django-ninja/); both are installed automatically.
 
-![Image: administration]
-![Image: adminhistory]
-![Image: payments]
-![Image: filters]
-![Image: paymentdetails]
+### 1. Install the package
 
-## Installation<a name="installation"></a>
-
-> [!NOTE]
-> AA Tax System needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
-
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-taxsystem
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
+### 2. Add the app to `local.py`
 
-Configure your Alliance Auth settings (`local.py`) as follows:
+```python
+INSTALLED_APPS += ["taxsystem"]
+```
 
-- Add `'taxsystem',` to `INSTALLED_APPS`
-
-### Step 3 - Add the Scheduled Tasks<a name="step-3---add-the-scheduled-tasks"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled tasks to `local.py`
 
 ```python
 CELERYBEAT_SCHEDULE["AA Taxsystem :: Update All Tax System"] = {
     "task": "taxsystem.tasks.update_all_taxsytem",
-    "schedule": 1800,
+    "schedule": 1800,  # every 30 minutes
 }
 CELERYBEAT_SCHEDULE["AA Taxsystem :: Sent out Notification"] = {
     "task": "taxsystem.tasks.check_account_deposit",
-    "schedule": crontab(minute="0", hour="12"),
+    "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
 }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File<a name="step-31---optional-add-own-logger-file"></a>
+### 4. Migrate and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate taxsystem
+python manage.py collectstatic --noinput
+```
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions and add owners
+
+Give your members `taxsystem.basic_access` (see [Permissions](#-permissions)). A user with `create_access` adds a corporation first, then the alliance of that corporation. The wallet is read with a token of a character that has the role CEO, Director, Accountant or Junior Accountant.
+
+> [!NOTE]
+> An alliance is linked to the corporation of the character that adds it, so that corporation must already be registered.
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["taxsystem_file"] = {
@@ -131,69 +132,72 @@ LOGGING["loggers"]["extensions.taxsystem"] = {
 }
 ```
 
-### Step 4 - Migration to AA<a name="step-4---migration-to-aa"></a>
+</details>
 
-```shell
-python manage.py collectstatic
-python manage.py migrate
+## 🔐 Permissions
+
+| Permission            | Who should get it      | Grants                                                               |
+| :-------------------- | :--------------------- | :------------------------------------------------------------------- |
+| `basic_access`        | All members            | Use the app (Can access the Tax System)                              |
+| `create_access`       | Directors              | Add corporations and alliances                                       |
+| `manage_own_corp`     | Corporation leadership | Manage the own corporation; unlocks the Administration for it        |
+| `manage_corps`        | Admins                 | Manage all corporations; unlocks the Administration for corporations |
+| `manage_own_alliance` | Alliance leadership    | Manage the own alliance; unlocks the Administration for it           |
+| `manage_alliances`    | Admins                 | Manage all alliances; unlocks the Administration for alliances       |
+| `admin_access`        | Admins                 | The whole Administration with all corporations and alliances         |
+
+Permissions are given as `taxsystem.<permission>`. Access to the API and the pages to add a corporation or alliance needs `basic_access`, so give it to everyone who gets one of the other permissions. Permissions combine, a user sees everything any of their permissions allows.
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                                  | Default        | Description                                                                   |
+| :--------------------------------------- | :------------- | :---------------------------------------------------------------------------- |
+| `TAXSYSTEM_APP_NAME`                     | `"Tax System"` | Name of the app in the menu                                                   |
+| `TAXSYSTEM_TASKS_TIME_LIMIT`             | `7200`         | Time in seconds after which a task times out                                  |
+| `TAXSYSTEM_BULK_BATCH_SIZE`              | `500`          | Database rows per batch. Lower it (e.g. `250`) on `max_allowed_packet` errors |
+| `TAXSYSTEM_NOTIFICATION_EXPIRATION_DAYS` | `1`            | Days after which a payment notification expires and is sent again             |
+
+<details>
+<summary><b>Advanced: stale time per section</b></summary>
+
+Minutes after which a section counts as outdated and is fetched again:
+
+```python
+TAXSYSTEM_STALE_TYPES = {
+    "wallet": 60,
+    "division_names": 60,
+    "divisions": 30,
+    "members": 60,
+    "payments": 15,
+    "tax_accounts": 15,
+    "deadlines": 1440,
+}
 ```
 
-### Step 5 - Setting up Permissions<a name="step-5---setting-up-permissions"></a>
+</details>
 
-With the Following IDs you can set up the permissions for the Tax System
+## 🔄 Updating
 
-| ID                    | Description                             |                                                                                                                                                                                                                               |
-| :-------------------- | :-------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `basic_access`        | Can access the Tax System module        | All Members with the Permission can access the Tax System.                                                                                                                                                                    |
-| `create_access`       | Can add Corporation/Alliance            | Users with this permission can add corporations and alliances.                                                                                                                                                                |
-| `manage_own_corp`     | Can manage own Corporation              | Users with this permission can manage own corporation.                                                                                                                                                                        |
-| `manage_corps`        | Can manage all Corporations             | Users with this permission can manage all corporations. Also unlocks the Administration for corporations.                                                                                                                     |
-| `manage_own_alliance` | Can manage own Alliance                 | Users with this permission can manage own alliance.                                                                                                                                                                           |
-| `manage_alliances`    | Can manage all Alliances                | Users with this permission can manage all alliances. Also unlocks the Administration for alliances.                                                                                                                           |
-| `admin_access`        | Has access to the whole Administration. | Overall permission: Users with this permission can access the Administration and see all corporations and alliances. `manage_corps` / `manage_alliances` also unlock the Administration, limited to corporations / alliances. |
+```shell
+pip install -U aa-taxsystem
+python manage.py migrate taxsystem
+python manage.py collectstatic --noinput
+```
 
-### Step 6 - (Optional) Setting up Compatibilies<a name="step-6---optional-setting-up-compatibilies"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-The Following Settings can be setting up in the `local.py`
-
-- TAXSYSTEM_APP_NAME: `"YOURNAME"` - Set the name of the APP
-
-- TAXSYSTEM_BULK_BATCH_SIZE: `500` - Maximum database batch size per operation. Reduce (e.g., 250) if encountering 'max_allowed_packet' errors, increase for better performance if MySQL is configured with higher limits
-  Advanced Settings: Stale Status for Each Section
-
-- TAXSYSTEM_STALE_TYPES = `{ "wallet": 60, "divisions": 60, "division_names": 60, "members": 60, "payments": 60, "tax_accounts":60, "deadlines": 1440 }` - Defines the stale status duration (in minutes) for each section.
-
-- TAXSYSTEM_NOTIFICATION_EXPIRATION_DAYS = `1` - The maximum number of days after which a notification expires and the system resends it.
-
-## Documentation<a name="documentation"></a>
-
-For detailed information on how to use the Tax System, please refer to our comprehensive [User Manual](https://github.com/Geuthur/aa-taxsystem/blob/master/docs/USER_MANUAL.md).
-
-The manual covers:
-
-- Getting started with the Tax System
-- Adding Corporations and Alliances
-- Payment System functionality
-- Filter configuration
-- Account management
-- Administration features
-- FAQ and troubleshooting
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-taxsystem/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Tax System into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react) and are translated once in its own Weblate component; the package bundles these texts and registers them with i18next itself, so the app neither copies nor loads them. The scanner maintains only `en` (English text as value). The other language files hold only real translations, as Weblate writes them; a missing key falls back to English at runtime (`fallbackLng: "en"`).
+## 🤝 Contributing
 
-## Contributing<a name="contributing"></a>
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-taxsystem/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md). A detailed [User Manual](docs/USER_MANUAL.md) is available as well.
 
-You want to improve the project?
-Please ensure you read the [contribution guidelines](https://github.com/Geuthur/aa-taxsystem/blob/master/CONTRIBUTING.md)
+If you like the app, you can support it here:
 
-[image: adminhistory]: https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/adminhistory.png "Administration History"
-[image: administration]: https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/administration.png "Administation Overview"
-[image: filters]: https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/filters.png "Tax Filters"
-[image: paymentdetails]: https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/paymentdetails.png "Payment Details"
-[image: payments]: https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/payments.png "Payments"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
