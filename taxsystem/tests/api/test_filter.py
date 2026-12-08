@@ -228,47 +228,6 @@ class TestFilterApiEndpoints(AuthTestCase):
         self.assertEqual(response.status_code, HTTPStatus.FORBIDDEN)
         self.assertEqual(response.json().get("error"), result)
 
-    def test_switch_filter_set(self):
-        """
-        Test 'api:switch_filter_set' Endpoint.
-
-        # Test Scenarios:
-            1. Filter Set is switched successfully.
-            2. Permission Denied for users without access.
-        """
-        # Test Data
-        url = reverse(
-            f"{API_URL}:switch_filter_set",
-            kwargs={"owner_id": self.audit.eve_id, "filterset_pk": self.filterset.pk},
-        )
-        self.client.force_login(self.superuser)
-
-        # Test Action
-        response = self.client.post(path=url)
-
-        # Expected Result
-        filter_set = CorporationFilterSet.objects.get(pk=self.filterset.pk)
-        result = "{filter_set} switched to {enabled}".format(
-            filter_set=filter_set, enabled=filter_set.enabled
-        )
-        self.assertEqual(response.status_code, HTTPStatus.OK)
-        self.assertEqual(response.json().get("message"), result)
-
-        # Test Scenario 2: Permission Denied
-        url = reverse(
-            f"{API_URL}:switch_filter_set",
-            kwargs={"owner_id": self.audit.eve_id, "filterset_pk": self.filterset.pk},
-        )
-        self.client.force_login(self.user)
-
-        # Test Action
-        response = self.client.post(path=url)
-
-        # Expected Result
-        result = "Permission Denied."
-        self.assertEqual(response.status_code, HTTPStatus.FORBIDDEN)
-        self.assertEqual(response.json().get("error"), result)
-
     def test_create_filter_set_should_200_when_has_perm(self):
         # Test Data
         url = reverse(

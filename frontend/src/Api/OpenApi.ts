@@ -642,36 +642,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/taxsystem/api/owner/{owner_id}/filter-set/{filterset_pk}/manage/switch-filter/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Switch Filter Set
-         * @description Handle an Request to Switch a Filter Set.
-         *
-         *     This Endpoint handle an Request to switching a filter set from an associated owner depending on its current state.
-         *     It validates the request, checks permissions, and toggles the enabled state of the according filter set.
-         *
-         *     Args:
-         *         request (WSGIRequest): The HTTP request object.
-         *         owner_id (int): The ID of the owner whose filter set is to be retrieved.
-         *         filter_pk (int): The ID of the filter set to be switched.
-         *     Returns:
-         *         dict: A dictionary containing the success status and message.
-         */
-        post: operations["taxsystem_api_filters_switch_filter_set"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/taxsystem/api/owner/{owner_id}/filter-set/create/": {
         parameters: {
             query?: never;
@@ -2960,49 +2930,6 @@ export interface operations {
                 "application/json": components["schemas"]["ActionCommentRequest"];
             };
         };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorSchema"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorSchema"];
-                };
-            };
-        };
-    };
-    taxsystem_api_filters_switch_filter_set: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                owner_id: number;
-                filterset_pk: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
