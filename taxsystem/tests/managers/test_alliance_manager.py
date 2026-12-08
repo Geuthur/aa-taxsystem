@@ -50,7 +50,6 @@ class TestAllianceManager(AuthTestCase):
             owner=cls.audit,
             name="Test Filter Set",
             description="Filter Set for Testing Alliance Manager",
-            enabled=True,
         )
         cls.division = DivisionFactory(
             corporation=cls.audit.corporation,
@@ -474,7 +473,6 @@ class TestAllianceManager(AuthTestCase):
             owner=self.audit,
             name="Test Filter Set 2",
             description="Second Filter Set for Testing Alliance Manager",
-            enabled=True,
         )
 
         AllianceFilterFactory(

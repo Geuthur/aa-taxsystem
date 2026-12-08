@@ -110,7 +110,6 @@ describe("Centralized Table Column Factories", () => {
     expect(setCols.map((c) => c.id)).toEqual([
       "name",
       "description",
-      "enabled",
       "actions",
     ]);
     expect(ruleCols.map((c) => c.id)).toEqual([

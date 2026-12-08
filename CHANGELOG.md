@@ -30,7 +30,7 @@ Section Order:
 
 ### Removed
 
-- Unused `switch-filter` API endpoint for filter sets
+- Unused `enabled` state of filter sets and its `switch-filter` API endpoint
 
 ### Added
 

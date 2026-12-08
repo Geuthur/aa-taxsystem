@@ -4579,17 +4579,12 @@
           "description": {
             "title": "Description",
             "type": "string"
-          },
-          "enabled": {
-            "title": "Enabled",
-            "type": "boolean"
           }
         },
         "required": [
           "owner_id",
           "name",
-          "description",
-          "enabled"
+          "description"
         ],
         "title": "FilterSetModelSchema",
         "type": "object"

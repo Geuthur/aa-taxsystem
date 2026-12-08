@@ -77,7 +77,6 @@ class FilterApiEndpoints:
                         owner_id=filter_obj.filter_set.owner.pk,
                         name=filter_obj.filter_set.name,
                         description=filter_obj.filter_set.description,
-                        enabled=filter_obj.filter_set.enabled,
                     ),
                     filter_type=filter_obj.filter_type,
                     filter_type_display=str(filter_obj.get_filter_type_display()),
@@ -193,7 +192,6 @@ class FilterApiEndpoints:
                     owner_id=filter_set.owner.pk,
                     name=filter_set.name,
                     description=filter_set.description,
-                    enabled=filter_set.enabled,
                 )
                 response_filter_list.append(response_filter)
 

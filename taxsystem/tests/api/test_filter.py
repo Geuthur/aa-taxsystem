@@ -27,7 +27,7 @@ class TestFilterApiEndpoints(AuthTestCase):
 
         cls.audit = CorporationOwnerFactory(user=cls.user)
         cls.filterset = CorporationFilterSetFactory(
-            owner=cls.audit, name="Test FilterSet", enabled=True
+            owner=cls.audit, name="Test FilterSet"
         )
 
     def test_get_filters(self):

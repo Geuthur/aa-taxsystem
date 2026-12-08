@@ -331,25 +331,23 @@ class AllianceFilterSet(FilterSetBaseModel):
         self, payments: models.QuerySet[AlliancePayments]
     ) -> models.QuerySet[AlliancePayments]:
         """Apply filters to the given payments queryset."""
-        if self.is_active:
-            queries = []
-            for f in self.ts_alliance_filters.all():
-                f: AllianceFilter
-                # Generate Q object for each filter
-                q = f.get_match_type_filter()
-                if q is not None:
-                    queries.append(q)
+        queries = []
+        for f in self.ts_alliance_filters.all():
+            f: AllianceFilter
+            # Generate Q object for each filter
+            q = f.get_match_type_filter()
+            if q is not None:
+                queries.append(q)
 
-            # If no queries were generated, return empty queryset
-            if not queries:
-                return AlliancePayments.objects.none()
+        # If no queries were generated, return empty queryset
+        if not queries:
+            return AlliancePayments.objects.none()
 
-            # Combine all queries using AND operation
-            combined = queries.pop()
-            for q in queries:
-                combined &= q
-            return payments.filter(combined)
-        return AlliancePayments.objects.none()
+        # Combine all queries using AND operation
+        combined = queries.pop()
+        for q in queries:
+            combined &= q
+        return payments.filter(combined)
 
     def __str__(self) -> str:
         return f"Filter Set: {self.name}"

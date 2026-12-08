@@ -195,7 +195,6 @@ def snapshot() -> dict:
             lambda s: (owner_key(s), s.name),
             lambda s: {
                 "description": s.description,
-                "enabled": s.enabled,
                 "filters": sorted(
                     getattr(s, f"ts_{kind}_filters").values_list(
                         "filter_type", "match_type", "value"
@@ -342,7 +341,6 @@ def seed(path: str) -> None:
         owner=corp_owner,
         name="Migration corp filters",
         description="Filters",
-        enabled=True,
     )
     ts.CorporationFilter.objects.create(
         filter_set=filter_set,
@@ -404,7 +402,7 @@ def seed(path: str) -> None:
         date=DATE,
     )
     alliance_set = ts.AllianceFilterSet.objects.create(
-        owner=alliance_owner, name="Migration alliance filters", enabled=False
+        owner=alliance_owner, name="Migration alliance filters"
     )
     ts.AllianceFilter.objects.create(
         filter_set=alliance_set,

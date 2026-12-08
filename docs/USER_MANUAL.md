@@ -116,7 +116,7 @@ The Tax System tracks member contributions through the ESI wallet journal. When 
 1. **Detects the transaction** via ESI sync, if the sender is a character (main or alt) of an Auth user with a tax account at the owner. The payment is created as **Pending**.
 1. **Applies the filters** of the owner on the next tax account update
 1. **Routes for approval**:
-   - **Auto-Approved**: Matches an enabled filter set → approved by "System" and credited
+   - **Auto-Approved**: Matches a filter set → approved by "System" and credited
    - **Requires Auditor**: No filter match → a reviewer has to approve or reject it
 1. **Updates the deposit** of the tax account when a payment is approved
 1. **Logs every step** in the payment history and the account history
@@ -178,7 +178,7 @@ Both types can match **Exact** or **Contains**.
 
 ### Filter Sets
 
-Filters are organized into **Filter Sets**, groups of related filters. A filter set has a name and an optional description. New sets are enabled. A disabled set or a set without filters never matches. The management dashboard can not enable, disable or edit a set; delete it and create it again instead.
+Filters are organized into **Filter Sets**, groups of related filters. A filter set has a name and an optional description. A set without filters never matches. The management dashboard can not edit a set; delete it and create it again instead.
 
 ### Creating Filters
 
@@ -220,8 +220,8 @@ Filter Set: "Monthly Corporation Tax"
 
 On every tax account update the system checks the open payments (pending or requiring a reviewer):
 
-1. Each **enabled** filter set is applied on its own
-1. **All filters** of a set must match the payment (AND logic). A payment that matches any enabled set is approved
+1. Each filter set is applied on its own
+1. **All filters** of a set must match the payment (AND logic). A payment that matches any set is approved
 1. If matched → **Approved** by "System" → credited to the deposit
 1. If not matched → **Requires Auditor** → a reviewer must decide
 
@@ -479,7 +479,6 @@ ______________________________________________________________________
 
 **Filter not working:**
 
-- Ensure filter set is enabled
 - Verify the amount or reason matches (exact match or contains)
 - All filters of a set must match the same payment
 - Check filter hasn't been deleted

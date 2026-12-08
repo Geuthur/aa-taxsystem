@@ -1602,8 +1602,6 @@ export interface components {
             name: string;
             /** Description */
             description: string;
-            /** Enabled */
-            enabled: boolean;
         };
         /** CreateFilterSetRequest */
         CreateFilterSetRequest: {

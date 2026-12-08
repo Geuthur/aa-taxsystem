@@ -252,7 +252,6 @@ class FilterSetModelSchema(Schema):
     owner_id: int
     name: str
     description: str
-    enabled: bool
 
 
 class FilterModelSchema(Schema):

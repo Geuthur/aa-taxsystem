@@ -54,7 +54,6 @@ class TestCorporationManager(AuthTestCase):
             owner=cls.audit,
             name="100m",
             description="Filter for payments over 100m",
-            enabled=True,
         )
 
         cls.filter_amount = CorporationFilterFactory(
