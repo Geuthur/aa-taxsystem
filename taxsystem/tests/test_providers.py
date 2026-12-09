@@ -1,6 +1,7 @@
 """Tests for the providers module."""
 
 # Standard Library
+import sys
 from unittest.mock import MagicMock, patch
 
 # Third Party
@@ -20,7 +21,12 @@ from esi.exceptions import (
 
 # AA TaxSystem
 from taxsystem.errors import DownTimeError
-from taxsystem.providers import esi, is_retryable_esi_error, retry_task_on_esi_error
+from taxsystem.providers import (
+    esi,
+    is_retryable_esi_error,
+    logger,
+    retry_task_on_esi_error,
+)
 from taxsystem.tests import NoSocketsTestCase
 from taxsystem.tests.testdata.esi import retryable_errors
 
@@ -354,3 +360,25 @@ class TestIsRetryableEsiError(NoSocketsTestCase):
         ]:
             with self.subTest(exc=repr(exc)):
                 self.assertFalse(is_retryable_esi_error(exc))
+
+
+class TestAppLogger(NoSocketsTestCase):
+    def test_should_name_entry_after_calling_module(self):
+        # when
+        with self.assertLogs(logger.logger, level="INFO") as logs:
+            logger.info("Queued %s updates", 1)
+            line = sys._getframe().f_lineno - 1
+        # then
+        record = logs.records[0]
+        self.assertEqual(record.name, __name__)
+        self.assertEqual(record.lineno, line)
+        self.assertEqual(record.getMessage(), "[Tax System] Queued 1 updates")
+
+    def test_should_keep_name_for_callers_outside_the_app(self):
+        # given
+        code = compile("logger.warning('outside')", "/other/module.py", "exec")
+        # when
+        with self.assertLogs(logger.logger, level="WARNING") as logs:
+            exec(code, {"logger": logger})
+        # then
+        self.assertEqual(logs.records[0].name, "taxsystem.providers")
