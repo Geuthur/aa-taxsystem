@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: AA Tax System\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "taxsystem/\n"
-"POT-Creation-Date: 2026-11-24 10:18+0100\n"
+"POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: 2026-11-23 08:53+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: Czech <https://weblate.geuthur.de/projects/allianceauth/aa-"
@@ -168,10 +168,6 @@ msgstr ""
 
 #, python-brace-format
 msgid "{filter_set} deleted - Reason: {reason}"
-msgstr ""
-
-#, python-brace-format
-msgid "{filter_set} switched to {enabled}"
 msgstr ""
 
 msgid "Filter set name is required."
@@ -406,6 +402,12 @@ msgstr ""
 msgid "Groups that will not be taxed"
 msgstr ""
 
+msgid "Account"
+msgstr ""
+
+msgid "Payment that caused the entry"
+msgstr ""
+
 msgid "Request Status"
 msgstr ""
 
@@ -440,6 +442,21 @@ msgid "Comment"
 msgstr ""
 
 msgid "Comment of the action"
+msgstr ""
+
+msgid "Reason why a due tax was not deducted"
+msgstr ""
+
+msgid "Amount in ISK (always positive, the type defines the direction)"
+msgstr ""
+
+msgid "Balance before"
+msgstr ""
+
+msgid "Balance after"
+msgstr ""
+
+msgid "User that performed the action, empty for the system"
 msgstr ""
 
 msgid "Designates whether this corporation owner is active."
@@ -526,6 +543,27 @@ msgid "Custom Payment Added"
 msgstr ""
 
 msgid "Reviser Comment"
+msgstr ""
+
+msgid "Tax Deducted"
+msgstr ""
+
+msgid "Tax Not Deducted"
+msgstr ""
+
+msgid "Payment Credited"
+msgstr ""
+
+msgid "Payment Reversed"
+msgstr ""
+
+msgid "Account Reset"
+msgstr ""
+
+msgid "Tax-free group"
+msgstr ""
+
+msgid "Account deactivated"
 msgstr ""
 
 msgid "Tax Account"
