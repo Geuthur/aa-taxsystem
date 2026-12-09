@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Taxsystem\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-taxsystem/\n"
-"POT-Creation-Date: 2026-11-24 10:18+0100\n"
+"POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -170,36 +170,36 @@ msgid "Permission Denied"
 msgstr ""
 
 #: taxsystem/api/corporation.py:60 taxsystem/api/corporation.py:216
-#: taxsystem/api/filters.py:56 taxsystem/api/filters.py:123
-#: taxsystem/api/filters.py:180 taxsystem/api/filters.py:232
-#: taxsystem/api/filters.py:291 taxsystem/api/filters.py:344
-#: taxsystem/api/filters.py:397 taxsystem/api/groups.py:42
-#: taxsystem/api/groups.py:96 taxsystem/api/groups.py:140
-#: taxsystem/api/groups.py:167 taxsystem/api/logs.py:44
-#: taxsystem/api/manage.py:85 taxsystem/api/manage.py:150
-#: taxsystem/api/manage.py:238 taxsystem/api/manage.py:300
-#: taxsystem/api/manage.py:370 taxsystem/api/manage.py:385
-#: taxsystem/api/manage.py:412 taxsystem/api/manage.py:432
-#: taxsystem/api/payments.py:258 taxsystem/api/payments.py:346
-#: taxsystem/api/payments.py:501 taxsystem/api/payments.py:584
-#: taxsystem/api/payments.py:614
+#: taxsystem/api/filters.py:56 taxsystem/api/filters.py:122
+#: taxsystem/api/filters.py:179 taxsystem/api/filters.py:230
+#: taxsystem/api/filters.py:283 taxsystem/api/filters.py:336
+#: taxsystem/api/groups.py:42 taxsystem/api/groups.py:96
+#: taxsystem/api/groups.py:140 taxsystem/api/groups.py:167
+#: taxsystem/api/logs.py:44 taxsystem/api/manage.py:85
+#: taxsystem/api/manage.py:150 taxsystem/api/manage.py:238
+#: taxsystem/api/manage.py:300 taxsystem/api/manage.py:370
+#: taxsystem/api/manage.py:385 taxsystem/api/manage.py:412
+#: taxsystem/api/manage.py:432 taxsystem/api/payments.py:310
+#: taxsystem/api/payments.py:398 taxsystem/api/payments.py:541
+#: taxsystem/api/payments.py:603 taxsystem/api/payments.py:695
+#: taxsystem/api/payments.py:725
 msgid "Owner not Found."
 msgstr ""
 
 #: taxsystem/api/corporation.py:63 taxsystem/api/corporation.py:220
-#: taxsystem/api/filters.py:60 taxsystem/api/filters.py:127
-#: taxsystem/api/filters.py:183 taxsystem/api/filters.py:236
-#: taxsystem/api/filters.py:295 taxsystem/api/filters.py:348
-#: taxsystem/api/filters.py:401 taxsystem/api/groups.py:45
-#: taxsystem/api/groups.py:100 taxsystem/api/groups.py:144
-#: taxsystem/api/groups.py:171 taxsystem/api/logs.py:47
-#: taxsystem/api/manage.py:88 taxsystem/api/manage.py:153
-#: taxsystem/api/manage.py:242 taxsystem/api/manage.py:304
-#: taxsystem/api/manage.py:372 taxsystem/api/manage.py:414
-#: taxsystem/api/payments.py:260 taxsystem/api/payments.py:269
-#: taxsystem/api/payments.py:358 taxsystem/api/payments.py:464
-#: taxsystem/api/payments.py:505 taxsystem/api/payments.py:586
-#: taxsystem/api/payments.py:616
+#: taxsystem/api/filters.py:60 taxsystem/api/filters.py:126
+#: taxsystem/api/filters.py:182 taxsystem/api/filters.py:234
+#: taxsystem/api/filters.py:287 taxsystem/api/filters.py:340
+#: taxsystem/api/groups.py:45 taxsystem/api/groups.py:100
+#: taxsystem/api/groups.py:144 taxsystem/api/groups.py:171
+#: taxsystem/api/logs.py:47 taxsystem/api/manage.py:88
+#: taxsystem/api/manage.py:153 taxsystem/api/manage.py:242
+#: taxsystem/api/manage.py:304 taxsystem/api/manage.py:372
+#: taxsystem/api/manage.py:414 taxsystem/api/payments.py:312
+#: taxsystem/api/payments.py:321 taxsystem/api/payments.py:410
+#: taxsystem/api/payments.py:516 taxsystem/api/payments.py:543
+#: taxsystem/api/payments.py:550 taxsystem/api/payments.py:607
+#: taxsystem/api/payments.py:697 taxsystem/api/payments.py:727
 msgid "Permission Denied."
 msgstr ""
 
@@ -216,52 +216,46 @@ msgstr ""
 msgid "Member is not marked as missing."
 msgstr ""
 
-#: taxsystem/api/filters.py:134
+#: taxsystem/api/filters.py:133
 msgid "Filter not found."
 msgstr ""
 
-#: taxsystem/api/filters.py:141
+#: taxsystem/api/filters.py:140
 #, python-brace-format
 msgid "{filter_obj} in \"{filter_set}\" deleted - Reason: {reason}"
 msgstr ""
 
-#: taxsystem/api/filters.py:243 taxsystem/api/filters.py:302
-#: taxsystem/api/filters.py:407
+#: taxsystem/api/filters.py:241 taxsystem/api/filters.py:346
 msgid "Filter set not found."
 msgstr ""
 
-#: taxsystem/api/filters.py:250
+#: taxsystem/api/filters.py:248
 #, python-brace-format
 msgid "{filter_set} deleted - Reason: {reason}"
 msgstr ""
 
-#: taxsystem/api/filters.py:310
-#, python-brace-format
-msgid "{filter_set} switched to {enabled}"
-msgstr ""
-
-#: taxsystem/api/filters.py:352
+#: taxsystem/api/filters.py:291
 msgid "Filter set name is required."
 msgstr ""
 
-#: taxsystem/api/filters.py:356
+#: taxsystem/api/filters.py:295
 msgid "A filter set with this name already exists."
 msgstr ""
 
-#: taxsystem/api/filters.py:366
+#: taxsystem/api/filters.py:305
 #, python-brace-format
 msgid "Filter set \"{filter_set}\" created."
 msgstr ""
 
-#: taxsystem/api/filters.py:411
+#: taxsystem/api/filters.py:350
 msgid "Filter value is required."
 msgstr ""
 
-#: taxsystem/api/filters.py:420
+#: taxsystem/api/filters.py:359
 msgid "This filter already exists in the filter set."
 msgstr ""
 
-#: taxsystem/api/filters.py:431
+#: taxsystem/api/filters.py:370
 #, python-brace-format
 msgid "Filter {filter_type} \"{val}\" created in \"{filter_set}\"."
 msgstr ""
@@ -274,7 +268,7 @@ msgstr ""
 msgid "Account Overview"
 msgstr ""
 
-#: taxsystem/api/general.py:152 taxsystem/models/helpers/textchoices.py:92
+#: taxsystem/api/general.py:152 taxsystem/models/helpers/textchoices.py:127
 msgid "Settings"
 msgstr ""
 
@@ -349,7 +343,7 @@ msgstr ""
 msgid "No settings provided to update."
 msgstr ""
 
-#: taxsystem/api/overview.py:54 taxsystem/models/helpers/textchoices.py:88
+#: taxsystem/api/overview.py:54 taxsystem/models/helpers/textchoices.py:123
 msgid "Corporation"
 msgstr ""
 
@@ -357,93 +351,93 @@ msgstr ""
 msgid "Alliance"
 msgstr ""
 
-#: taxsystem/api/payments.py:106 taxsystem/api/payments.py:136
+#: taxsystem/api/payments.py:132 taxsystem/api/payments.py:171
 msgid "Payment is not pending or does not need approval."
 msgstr ""
 
-#: taxsystem/api/payments.py:125
+#: taxsystem/api/payments.py:160
 #, python-brace-format
 msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} approved"
 msgstr ""
 
-#: taxsystem/api/payments.py:153
+#: taxsystem/api/payments.py:188
 #, python-brace-format
 msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} rejected - {reason}"
 msgstr ""
 
-#: taxsystem/api/payments.py:164
+#: taxsystem/api/payments.py:199
 msgid "Payment is approved or rejected."
-msgstr ""
-
-#: taxsystem/api/payments.py:182
-#, python-brace-format
-msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} undone"
-msgstr ""
-
-#: taxsystem/api/payments.py:192
-msgid "ESI imported payments cannot be deleted"
-msgstr ""
-
-#: taxsystem/api/payments.py:208
-#, python-brace-format
-msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} deleted - {reason}"
 msgstr ""
 
 #: taxsystem/api/payments.py:226
 #, python-brace-format
+msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} undone"
+msgstr ""
+
+#: taxsystem/api/payments.py:236
+msgid "ESI imported payments cannot be deleted"
+msgstr ""
+
+#: taxsystem/api/payments.py:260
+#, python-brace-format
+msgid "Payment ID: {pid} - Amount: {amount} - Name: {name} deleted - {reason}"
+msgstr ""
+
+#: taxsystem/api/payments.py:278
+#, python-brace-format
 msgid "Unknown action '{action}'."
 msgstr ""
 
-#: taxsystem/api/payments.py:230 taxsystem/api/payments.py:350
+#: taxsystem/api/payments.py:282 taxsystem/api/payments.py:402
 msgid "Payment not Found."
 msgstr ""
 
-#: taxsystem/api/payments.py:232 taxsystem/api/payments.py:562
+#: taxsystem/api/payments.py:284 taxsystem/api/payments.py:673
 msgid "Transaction failed. Please try again."
 msgstr ""
 
-#: taxsystem/api/payments.py:369
+#: taxsystem/api/payments.py:421
 msgid "System"
 msgstr ""
 
-#: taxsystem/api/payments.py:462
+#: taxsystem/api/payments.py:514
 msgid "Corporation not found"
 msgstr ""
 
-#: taxsystem/api/payments.py:511
+#: taxsystem/api/payments.py:613
 msgid "Invalid form data."
 msgstr ""
 
-#: taxsystem/api/payments.py:533
+#: taxsystem/api/payments.py:635
 #, python-brace-format
 msgid "Custom Payment Added: {comment}"
 msgstr ""
 
-#: taxsystem/api/payments.py:560
+#: taxsystem/api/payments.py:671
 msgid "Account not Found."
 msgstr ""
 
-#: taxsystem/api/payments.py:620
+#: taxsystem/api/payments.py:731
 msgid "No payment IDs provided."
 msgstr ""
 
-#: taxsystem/api/payments.py:635
+#: taxsystem/api/payments.py:746
 msgid "approved"
 msgstr ""
 
-#: taxsystem/api/payments.py:636
+#: taxsystem/api/payments.py:747
 msgid "rejected"
 msgstr ""
 
-#: taxsystem/api/payments.py:637
+#: taxsystem/api/payments.py:748
 msgid "undone"
 msgstr ""
 
-#: taxsystem/api/payments.py:638
+#: taxsystem/api/payments.py:749
 msgid "deleted"
 msgstr ""
 
-#: taxsystem/api/payments.py:643
+#: taxsystem/api/payments.py:754
 #, python-brace-format
 msgid "{processed} of {total} payments successfully {action}."
 msgstr ""
@@ -457,213 +451,243 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: taxsystem/models/alliance.py:92
+#: taxsystem/models/alliance.py:93
 msgid "The corporation that owns this alliance tax system."
 msgstr ""
 
-#: taxsystem/models/alliance.py:97
+#: taxsystem/models/alliance.py:98
 msgid "Designates whether this alliance owner is active."
 msgstr ""
 
-#: taxsystem/models/alliance.py:103
+#: taxsystem/models/alliance.py:104
 msgid "Tax Amount in ISK that is set for the alliance. Max 16 Digits"
 msgstr ""
 
-#: taxsystem/models/alliance.py:110
+#: taxsystem/models/alliance.py:111
 msgid "Tax Period in days for the alliance. Max 365 days. Default: 30 days"
 msgstr ""
 
-#: taxsystem/models/alliance.py:119
+#: taxsystem/models/alliance.py:120
 msgid "Message that is sent to alliance members when a tax payment is overdue or the deposit has fallen below zero."
 msgstr ""
 
-#: taxsystem/models/alliance.py:282 taxsystem/models/corporation.py:421
+#: taxsystem/models/alliance.py:293 taxsystem/models/corporation.py:432
 msgid "Owner of this payment"
 msgstr ""
 
-#: taxsystem/models/alliance.py:369 taxsystem/models/corporation.py:512
-#: taxsystem/models/helpers/textchoices.py:91
+#: taxsystem/models/alliance.py:378 taxsystem/models/alliance.py:473
+#: taxsystem/models/corporation.py:521 taxsystem/models/corporation.py:619
+#: taxsystem/models/helpers/textchoices.py:126
 msgid "Payment"
 msgstr ""
 
-#: taxsystem/models/alliance.py:370 taxsystem/models/corporation.py:513
+#: taxsystem/models/alliance.py:379 taxsystem/models/corporation.py:522
 msgid "Payment that the action was performed on"
 msgstr ""
 
-#: taxsystem/models/alliance.py:376 taxsystem/models/corporation.py:520
+#: taxsystem/models/alliance.py:385 taxsystem/models/corporation.py:529
 msgid "New Status"
 msgstr ""
 
-#: taxsystem/models/alliance.py:377 taxsystem/models/corporation.py:521
+#: taxsystem/models/alliance.py:386 taxsystem/models/corporation.py:530
 msgid "New Status of the action"
 msgstr ""
 
-#: taxsystem/models/alliance.py:391 taxsystem/models/alliance.py:424
-#: taxsystem/models/corporation.py:536 taxsystem/models/corporation.py:570
+#: taxsystem/models/alliance.py:400 taxsystem/models/alliance.py:433
+#: taxsystem/models/corporation.py:545 taxsystem/models/corporation.py:579
 msgid "Owner"
 msgstr ""
 
-#: taxsystem/models/alliance.py:392 taxsystem/models/corporation.py:537
+#: taxsystem/models/alliance.py:401 taxsystem/models/corporation.py:546
 msgid "Owner that the action was performed on"
 msgstr ""
 
-#: taxsystem/models/alliance.py:401 taxsystem/models/corporation.py:546
+#: taxsystem/models/alliance.py:410 taxsystem/models/base.py:459
+#: taxsystem/models/corporation.py:555
 msgid "Type"
 msgstr ""
 
-#: taxsystem/models/alliance.py:402 taxsystem/models/corporation.py:547
+#: taxsystem/models/alliance.py:411 taxsystem/models/corporation.py:556
 msgid "Type of the action"
 msgstr ""
 
-#: taxsystem/models/alliance.py:409 taxsystem/models/base.py:396
-#: taxsystem/models/corporation.py:555
+#: taxsystem/models/alliance.py:418 taxsystem/models/base.py:421
+#: taxsystem/models/corporation.py:564
 msgid "Action"
 msgstr ""
 
-#: taxsystem/models/alliance.py:410 taxsystem/models/base.py:397
-#: taxsystem/models/corporation.py:556
+#: taxsystem/models/alliance.py:419 taxsystem/models/base.py:422
+#: taxsystem/models/corporation.py:565
 msgid "Action performed"
 msgstr ""
 
-#: taxsystem/models/alliance.py:425
+#: taxsystem/models/alliance.py:434
 msgid "Owner of the alliance group"
 msgstr ""
 
-#: taxsystem/models/alliance.py:430 taxsystem/models/corporation.py:576
+#: taxsystem/models/alliance.py:439 taxsystem/models/corporation.py:585
 msgid "Group Name"
 msgstr ""
 
-#: taxsystem/models/alliance.py:431
+#: taxsystem/models/alliance.py:440
 msgid "Name of the alliance group"
 msgstr ""
 
-#: taxsystem/models/alliance.py:437 taxsystem/models/corporation.py:583
+#: taxsystem/models/alliance.py:446 taxsystem/models/corporation.py:592
 msgid "Groups"
 msgstr ""
 
-#: taxsystem/models/alliance.py:438 taxsystem/models/corporation.py:584
+#: taxsystem/models/alliance.py:447 taxsystem/models/corporation.py:593
 msgid "Groups that will not be taxed"
 msgstr ""
 
-#: taxsystem/models/base.py:61
+#: taxsystem/models/alliance.py:464 taxsystem/models/corporation.py:610
+msgid "Account"
+msgstr ""
+
+#: taxsystem/models/alliance.py:474 taxsystem/models/corporation.py:620
+msgid "Payment that caused the entry"
+msgstr ""
+
+#: taxsystem/models/base.py:63
 msgid "Request Status"
 msgstr ""
 
-#: taxsystem/models/base.py:68
+#: taxsystem/models/base.py:70
 msgid "Reviser that approved or rejected the payment"
 msgstr ""
 
-#: taxsystem/models/base.py:122
+#: taxsystem/models/base.py:124
 msgid "No date"
 msgstr ""
 
-#: taxsystem/models/base.py:151
+#: taxsystem/models/base.py:153
 msgid "Deposit Pool in ISK. Max 16 Digits"
 msgstr ""
 
-#: taxsystem/models/base.py:317
+#: taxsystem/models/base.py:353 taxsystem/models/base.py:467
 msgid "Reason"
 msgstr ""
 
-#: taxsystem/models/base.py:318
+#: taxsystem/models/base.py:354 taxsystem/models/base.py:474
 msgid "Amount"
 msgstr ""
 
-#: taxsystem/models/base.py:382
+#: taxsystem/models/base.py:407 taxsystem/models/base.py:496
 msgid "User"
 msgstr ""
 
-#: taxsystem/models/base.py:383
+#: taxsystem/models/base.py:408
 msgid "User that performed the action"
 msgstr ""
 
-#: taxsystem/models/base.py:388
+#: taxsystem/models/base.py:413 taxsystem/models/base.py:453
 msgid "Date"
 msgstr ""
 
-#: taxsystem/models/base.py:389
+#: taxsystem/models/base.py:414
 msgid "Date of the action"
 msgstr ""
 
-#: taxsystem/models/base.py:403
+#: taxsystem/models/base.py:428 taxsystem/models/base.py:503
 msgid "Comment"
 msgstr ""
 
-#: taxsystem/models/base.py:404
+#: taxsystem/models/base.py:429
 msgid "Comment of the action"
 msgstr ""
 
-#: taxsystem/models/corporation.py:101
+#: taxsystem/models/base.py:468
+msgid "Reason why a due tax was not deducted"
+msgstr ""
+
+#: taxsystem/models/base.py:475
+msgid "Amount in ISK (always positive, the type defines the direction)"
+msgstr ""
+
+#: taxsystem/models/base.py:481
+msgid "Balance before"
+msgstr ""
+
+#: taxsystem/models/base.py:487
+msgid "Balance after"
+msgstr ""
+
+#: taxsystem/models/base.py:497
+msgid "User that performed the action, empty for the system"
+msgstr ""
+
+#: taxsystem/models/corporation.py:102
 msgid "Designates whether this corporation owner is active."
 msgstr ""
 
-#: taxsystem/models/corporation.py:107
+#: taxsystem/models/corporation.py:108
 msgid "Tax Amount in ISK that is set for the corporation. Max 16 Digits"
 msgstr ""
 
-#: taxsystem/models/corporation.py:114
+#: taxsystem/models/corporation.py:115
 msgid "Tax Period in days for the corporation. Max 365 days. Default: 30 days"
 msgstr ""
 
-#: taxsystem/models/corporation.py:123
+#: taxsystem/models/corporation.py:124
 msgid "Message that is sent to corporation members when a tax payment is overdue or the deposit has fallen below zero."
 msgstr ""
 
-#: taxsystem/models/corporation.py:306
+#: taxsystem/models/corporation.py:312
 #: taxsystem/models/helpers/textchoices.py:13
 msgid "Active"
 msgstr ""
 
-#: taxsystem/models/corporation.py:307
+#: taxsystem/models/corporation.py:313
 #: taxsystem/models/helpers/textchoices.py:16
 msgid "Missing"
 msgstr ""
 
-#: taxsystem/models/corporation.py:308
+#: taxsystem/models/corporation.py:314
 msgid "Unregistered"
 msgstr ""
 
-#: taxsystem/models/corporation.py:309
+#: taxsystem/models/corporation.py:315
 msgid "is alt"
 msgstr ""
 
-#: taxsystem/models/corporation.py:320
+#: taxsystem/models/corporation.py:326
 msgid "Status"
 msgstr ""
 
-#: taxsystem/models/corporation.py:571
+#: taxsystem/models/corporation.py:580
 msgid "Owner of the corporation group"
 msgstr ""
 
-#: taxsystem/models/corporation.py:577
+#: taxsystem/models/corporation.py:586
 msgid "Name of the corporation group"
 msgstr ""
 
-#: taxsystem/models/general.py:42
+#: taxsystem/models/general.py:44
 msgid "Can access the Tax System"
 msgstr ""
 
-#: taxsystem/models/general.py:43
+#: taxsystem/models/general.py:45
 msgid "Can add Corporation/Alliance"
 msgstr ""
 
-#: taxsystem/models/general.py:44
+#: taxsystem/models/general.py:46
 msgid "Can manage own Corporation"
 msgstr ""
 
-#: taxsystem/models/general.py:45
+#: taxsystem/models/general.py:47
 msgid "Can manage all Corporations"
 msgstr ""
 
-#: taxsystem/models/general.py:46
+#: taxsystem/models/general.py:48
 msgid "Can manage own Alliance"
 msgstr ""
 
-#: taxsystem/models/general.py:47
+#: taxsystem/models/general.py:49
 msgid "Can manage all Alliances"
 msgstr ""
 
-#: taxsystem/models/general.py:48
+#: taxsystem/models/general.py:50
 msgid "Has access to the whole Administration."
 msgstr ""
 
@@ -675,91 +699,119 @@ msgstr ""
 msgid "Deactivated"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:50
+#: taxsystem/models/helpers/textchoices.py:56
 msgid "Approved"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:51
+#: taxsystem/models/helpers/textchoices.py:57
 msgid "Pending"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:52
+#: taxsystem/models/helpers/textchoices.py:58
 msgid "Rejected"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:53
+#: taxsystem/models/helpers/textchoices.py:59
 msgid "Requires Auditor"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:79
+#: taxsystem/models/helpers/textchoices.py:85
 msgid "Status Changed"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:80
+#: taxsystem/models/helpers/textchoices.py:86
 msgid "Payment Added"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:81
+#: taxsystem/models/helpers/textchoices.py:87
 msgid "Custom Payment Added"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:82
+#: taxsystem/models/helpers/textchoices.py:88
 msgid "Reviser Comment"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:87
-msgid "Tax Account"
+#: taxsystem/models/helpers/textchoices.py:94
+msgid "Tax Deducted"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:89
-msgid "Filter"
+#: taxsystem/models/helpers/textchoices.py:95
+msgid "Tax Not Deducted"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:90
-msgid "Filter Set"
+#: taxsystem/models/helpers/textchoices.py:96
+msgid "Payment Credited"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:93
-msgid "Group"
+#: taxsystem/models/helpers/textchoices.py:97
+msgid "Payment Reversed"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:101
-msgid "Paid"
+#: taxsystem/models/helpers/textchoices.py:98
+msgid "Account Reset"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:102
-msgid "Unpaid"
+#: taxsystem/models/helpers/textchoices.py:116
+msgid "Tax-free group"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:119
-msgid "Payment added to system"
-msgstr ""
-
-#: taxsystem/models/helpers/textchoices.py:120
-msgid "Automated approved Payment"
+#: taxsystem/models/helpers/textchoices.py:117
+msgid "Account deactivated"
 msgstr ""
 
 #: taxsystem/models/helpers/textchoices.py:122
-msgid "Payment must be approved by an reviser"
+msgid "Tax Account"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:124
+msgid "Filter"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:125
+msgid "Filter Set"
 msgstr ""
 
 #: taxsystem/models/helpers/textchoices.py:128
+msgid "Group"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:136
+msgid "Paid"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:137
+msgid "Unpaid"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:154
+msgid "Payment added to system"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:155
+msgid "Automated approved Payment"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:157
+msgid "Payment must be approved by an reviser"
+msgstr ""
+
+#: taxsystem/models/helpers/textchoices.py:163
 msgid "Added"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:129
+#: taxsystem/models/helpers/textchoices.py:164
 msgid "Changed"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:130
+#: taxsystem/models/helpers/textchoices.py:165
 msgid "Deleted"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:134
+#: taxsystem/models/helpers/textchoices.py:169
 msgid "Exact Match"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:135
+#: taxsystem/models/helpers/textchoices.py:170
 msgid "Contains"
 msgstr ""
 

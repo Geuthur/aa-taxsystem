@@ -379,5 +379,11 @@
   "Force Refresh (Bypass Cache)": "Force Refresh (Bypass Cache)",
   "Select All": "Select All",
   "Filter owners by type": "Filter owners by type",
-  "Tax-Free": "Tax-Free"
+  "Tax-Free": "Tax-Free",
+  "Account History": "Account History",
+  "No account history found.": "No account history found.",
+  "Balance Before": "Balance Before",
+  "Balance After": "Balance After",
+  "Details": "Details",
+  "By": "By"
 }
