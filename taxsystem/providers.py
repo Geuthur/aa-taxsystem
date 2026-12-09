@@ -76,6 +76,24 @@ class AppLogger(logging.LoggerAdapter):
         super().__init__(my_logger, {})
 
         self.prefix = prefix
+        my_logger.addFilter(self.set_module_name)
+
+    @staticmethod
+    def set_module_name(record):
+        """
+        Names the log entry after the calling module, e.g. `taxsystem.tasks`.
+
+        :param record: Log record
+        :type record: logging.LogRecord
+        :return: Always True, the record is never dropped
+        :rtype: bool
+        """
+        package = Path(__file__).parent
+        path = Path(record.pathname)
+        if path.is_relative_to(package):
+            parts = path.relative_to(package).with_suffix("").parts
+            record.name = ".".join((package.name, *parts))
+        return True
 
     def process(self, msg, kwargs):
         """

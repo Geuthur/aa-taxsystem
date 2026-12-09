@@ -32,6 +32,10 @@ Section Order:
 
 - Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
 
+### Fixed
+
+- [FIX] Log entries show the calling module again (e.g. `taxsystem.tasks`) instead of `taxsystem.providers` for every message: `AppLogger` names each entry after the module it comes from
+
 ## [5.4.0] - 2026-12-09
 
 ### Added
