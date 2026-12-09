@@ -28,9 +28,7 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Removed
-
-- Unused `enabled` state of filter sets and its `switch-filter` API endpoint
+## [5.4.0] - 2026-12-09
 
 ### Added
 
@@ -41,9 +39,9 @@ Section Order:
 ### Fixed
 
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
-- [FIX] Migrations depend on `eveonline.0019_v5squash` instead of `0017_…`, which Alliance Auth 6 no longer ships
-- [FIX] Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
-- [FIX] Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
+- Migrations depend on `eveonline.0019_v5squash` instead of `0017_…`, which Alliance Auth 6 no longer ships
+- Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
+- Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
 
 ### Changed
 
@@ -59,6 +57,10 @@ Section Order:
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 - CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
+
+### Removed
+
+- Unused `enabled` state of filter sets and its `switch-filter` API endpoint
 
 ## [5.3.0] - 2026-11-24
 
@@ -1249,5 +1251,6 @@ python manage.py taxsystem_migrate_payments
 [5.1.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.0.7...v5.1.0 "v5.1.0"
 [5.2.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.1.0...v5.2.0 "v5.2.0"
 [5.3.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.2.0...v5.3.0 "v5.3.0"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.3.0...HEAD "In Development"
+[5.4.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.3.0...v5.4.0 "v5.4.0"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
