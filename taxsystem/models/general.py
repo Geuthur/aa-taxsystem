@@ -1,9 +1,11 @@
 """General Model"""
 
 # Django
-from django.contrib.auth.models import User
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+
+# Alliance Auth
+from allianceauth.authentication.models import User
 
 # AA TaxSystem
 from taxsystem.managers.eveonline_manager import EveEntityManager
