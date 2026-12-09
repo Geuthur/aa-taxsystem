@@ -40,7 +40,29 @@ const renderPaidCell = (account: AccountRow) => {
   return render(<>{cell({ getValue: () => account.has_paid, row: { original: account } })}</>);
 };
 
+const renderStatusCell = (account: AccountRow) => {
+  const columns = getAccountColumns({
+    t: mockT,
+    onHistory: vi.fn(),
+    onAddPayment: vi.fn(),
+    onSwitchStatus: vi.fn(),
+  });
+  const column = columns.find((c) => c.id === "status");
+  const cell = column?.cell as (ctx: unknown) => React.ReactNode;
+  return render(<>{cell({ getValue: () => account.status, row: { original: account } })}</>);
+};
+
 describe("accountColumns", () => {
+  it("should color the status badge from is_active, not from the translated label", () => {
+    // Test Action
+    renderStatusCell(makeAccount({ status: "Inactive", is_active: false }));
+    renderStatusCell(makeAccount({ status: "Aktiv", is_active: true }));
+
+    // Expected Result
+    expect(screen.getByText("Inactive")).toHaveClass("bg-warning");
+    expect(screen.getByText("Aktiv")).toHaveClass("bg-success");
+  });
+
   it("should show the tax-free badge instead of unpaid for a tax-free account", () => {
     // Test Action
     renderPaidCell(makeAccount({ has_paid: false, is_tax_free: true }));

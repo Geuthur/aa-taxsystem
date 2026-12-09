@@ -28,6 +28,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Status badges on the account cards had no color; Paid is green, Unpaid red, the account status green when active, amber otherwise
+- Status badge in the account table colored inactive accounts green and ignored translated labels
+
 ## [5.4.0] - 2026-12-09
 
 ### Added

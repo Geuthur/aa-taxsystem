@@ -43,6 +43,27 @@ html[data-bs-theme="dark"] {
     letter-spacing: .05em;
 }
 
+/* Color variants of .aa-badge (tokens from aa-geuthur-react) */
+.aa-badge-secondary {
+    background-color: var(--aa-color-grey);
+    color: var(--aa-color-white-light);
+}
+
+.aa-badge-success {
+    background-color: var(--aa-color-emerald-dark);
+    color: var(--aa-color-white);
+}
+
+.aa-badge-warning {
+    background-color: var(--aa-color-amber-dark);
+    color: var(--aa-color-white);
+}
+
+.aa-badge-danger {
+    background-color: var(--aa-color-rose-dark);
+    color: var(--aa-color-white);
+}
+
 /* ═══ Scroll Bar ═══════════════════════════════════════════════════════════════ */
 
 /* Custom sci-fi scrollbars matching vowra-website */
