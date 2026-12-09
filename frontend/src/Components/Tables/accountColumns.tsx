@@ -77,11 +77,11 @@ export function getAccountColumns({
       id: "status",
       header: t("Status"),
       accessorKey: "status",
-      cell: ({ getValue }) => {
+      cell: ({ getValue, row }) => {
         const val = String(getValue() || "");
-        const isOk = val.toLowerCase().includes("ok") || val.toLowerCase().includes("active");
+        // status is the translated label, so the color comes from is_active
         return (
-          <Badge bg={isOk ? "success" : "warning"} className="text-uppercase">
+          <Badge bg={row.original.is_active ? "success" : "warning"} className="text-uppercase">
             {val}
           </Badge>
         );

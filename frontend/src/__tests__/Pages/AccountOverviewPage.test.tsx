@@ -123,8 +123,10 @@ describe("AccountOverviewPage", () => {
       expect(screen.getByText("Alpha Alliance")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Paid")).toBeInTheDocument();
-    expect(screen.getByText("Unpaid / Due")).toBeInTheDocument();
+    expect(screen.getByText("Paid")).toHaveClass("aa-badge-success");
+    expect(screen.getByText("Unpaid / Due")).toHaveClass("aa-badge-danger");
+    expect(screen.getByText("Active")).toHaveClass("aa-badge-success");
+    expect(screen.getByText("Overdue")).toHaveClass("aa-badge-warning");
     expect(screen.getByText("VIP Member")).toBeInTheDocument();
     expect(screen.getByText("2 Open")).toBeInTheDocument();
   });

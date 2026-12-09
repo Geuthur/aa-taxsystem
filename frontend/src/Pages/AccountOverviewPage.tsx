@@ -156,7 +156,7 @@ export function AccountOverviewPage() {
                                 ? t("Corporation")
                                 : t("Alliance")}
                             </span>
-                            <span className="aa-badge aa-badge-secondary d-inline-flex align-items-center">
+                            <span className={`aa-badge ${account.status === "active" ? "aa-badge-success" : "aa-badge-warning"} d-inline-flex align-items-center`}>
                               {account.status_display}
                             </span>
                           </div>
