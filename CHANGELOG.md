@@ -28,14 +28,6 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Added
-
-- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
-
-### Fixed
-
-- [FIX] Log entries show the calling module again (e.g. `taxsystem.tasks`) instead of `taxsystem.providers` for every message: `AppLogger` names each entry after the module it comes from
-
 ## [5.4.0] - 2026-12-09
 
 ### Added
@@ -43,6 +35,7 @@ Section Order:
 - Account history per tax account: every tax deduction, credited or reversed payment and reset with the balance before and after
 - Account history entry (without deduction) when a due tax is skipped because the account is tax-free or was deactivated manually
 - Tests: `test_client_loads_with_debug_disabled` checks that the ESI client loads every operation the app needs with `DEBUG=False`
+- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
 
 ### Fixed
 
@@ -50,6 +43,7 @@ Section Order:
 - Migrations depend on `eveonline.0019_v5squash` instead of `0017_…`, which Alliance Auth 6 no longer ships
 - Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
 - Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
+- Log entries show the calling module again (e.g. `taxsystem.tasks`) instead of `taxsystem.providers` for every message: `AppLogger` names each entry after the module it comes from
 
 ### Changed
 
