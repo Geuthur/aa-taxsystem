@@ -28,11 +28,6 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Fixed
-
-- Status badges on the account cards had no color; Paid is green, Unpaid red, the account status green when active, amber otherwise
-- Status badge in the account table colored inactive accounts green and ignored translated labels
-
 ## [5.4.0] - 2026-12-09
 
 ### Added
@@ -49,6 +44,8 @@ Section Order:
 - Account status badge in the payment details raised `TypeError` on Django 6 because `format_html()` was called without arguments; values are now passed as placeholders
 - Permission test also checks `permissions_required`, `has_perms` and every entry of a permission list, so `taxsystem.create_access` in `add_corp` and `add_alliance` is checked too
 - Log entries show the calling module again (e.g. `taxsystem.tasks`) instead of `taxsystem.providers` for every message: `AppLogger` names each entry after the module it comes from
+- Status badges on the account cards had no color; Paid is green, Unpaid red, the account status green when active, amber otherwise
+- Status badge in the account table colored inactive accounts green and ignored translated labels
 
 ### Changed
 
