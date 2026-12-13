@@ -2,7 +2,9 @@
 from django.test import TestCase
 
 # Alliance Auth
+from allianceauth.eveonline.models import Token
 from allianceauth.tests.auth_utils import AuthUtils
+from esi.errors import TokenError
 
 # AA TaxSystem
 from taxsystem.models.corporation import CorporationOwner
@@ -36,6 +38,16 @@ class TestOwnerAuditModel(AuthTestCase):
                 "esi-corporations.read_divisions.v1",
             ],
         )
+
+    def test_get_token_should_raise_token_error_without_token(self):
+        """Test should raise TokenError instead of returning False."""
+        Token.objects.all().delete()
+
+        with self.assertRaises(TokenError):
+            self.audit.get_token(
+                scopes=["esi-wallet.read_corporation_wallets.v1"],
+                req_roles=["CEO", "Director"],
+            )
 
     def test_access_no_perms(self):
         """Test should return only own corporation if basic_access is set."""
