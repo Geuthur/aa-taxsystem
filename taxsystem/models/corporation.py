@@ -184,7 +184,7 @@ class CorporationOwner(UpdateManagerMixin, models.Model):
         ]
 
     def get_token(self, scopes, req_roles) -> Token:
-        """Get the token for this corporation."""
+        """Get a token of this corporation with one of the roles or raise TokenError."""
         if "esi-characters.read_corporation_roles.v1" not in scopes:
             scopes.append("esi-characters.read_corporation_roles.v1")
 
@@ -213,7 +213,7 @@ class CorporationOwner(UpdateManagerMixin, models.Model):
                     token.pk,
                     e,
                 )
-        return False
+        raise TokenError(f"{self}: No valid token with the required roles found")
 
     def update_division_names(self, force_refresh: bool) -> UpdateSectionResult:
         """Update the divisions for this corporation."""

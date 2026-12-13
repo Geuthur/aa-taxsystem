@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- [FIX] Corporation updates without a token with the required roles show a token error instead of `ValueError: No security requirement satisfied`
 
 ## [5.4.0] - 2026-12-09
 
