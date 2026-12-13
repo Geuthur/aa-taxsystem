@@ -28,10 +28,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.4.1] - 2026-12-13
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
-- [FIX] Corporation updates without a token with the required roles show a token error instead of `ValueError: No security requirement satisfied`
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Corporation updates without a token with the required roles show a token error instead of `ValueError: No security requirement satisfied`
 
 ## [5.4.0] - 2026-12-09
 
@@ -1261,5 +1263,6 @@ python manage.py taxsystem_migrate_payments
 [5.2.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.1.0...v5.2.0 "v5.2.0"
 [5.3.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.2.0...v5.3.0 "v5.3.0"
 [5.4.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.3.0...v5.4.0 "v5.4.0"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.0...HEAD "In Development"
+[5.4.1]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.0...v5.4.1 "v5.4.1"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.1...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
