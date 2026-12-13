@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: AA Taxsystem\n"
-"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-taxsystem/\n"
+"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-taxsystem/\n"
 "POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
