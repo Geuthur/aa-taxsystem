@@ -30,7 +30,7 @@ Section Order:
 
 ### Added
 
-- Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts
+- Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts, with the same card style as the dashboard statistics
 
 ## [5.4.1] - 2026-12-13
 
