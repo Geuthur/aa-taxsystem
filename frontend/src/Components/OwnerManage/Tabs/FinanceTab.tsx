@@ -52,13 +52,11 @@ interface KpiProps {
 
 function Kpi({ label, value, valueClass = "text-light", hint }: KpiProps) {
   return (
-    <Card className="bg-dark border-secondary h-100 shadow-sm">
-      <Card.Body className="p-3">
-        <div className="text-muted small fw-semibold mb-1">{label}</div>
-        <h4 className={`mb-1 fw-bold ${valueClass}`}>{value}</h4>
-        {hint && <div className="text-muted small">{hint}</div>}
-      </Card.Body>
-    </Card>
+    <div className="p-2 h-100 rounded bg-black bg-opacity-25 border border-secondary text-center">
+      <div className="text-muted small mb-1">{label}</div>
+      <h4 className={`fw-bold mb-0 ${valueClass}`}>{value}</h4>
+      {hint && <div className="text-muted small mt-1">{hint}</div>}
+    </div>
   );
 }
 
@@ -145,12 +143,12 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
 
   return (
     <div className="mt-3 d-flex flex-column gap-3">
-      <Card className="bg-dark border-secondary">
-        <Card.Header className="d-flex flex-wrap align-items-center justify-content-between gap-2 border-secondary">
-          <h5 className="mb-0 d-flex align-items-center gap-2">
-            <BarChart3 size={18} className="text-info" />
+      <Card className="bg-dark border-secondary shadow-sm">
+        <Card.Header className="d-flex flex-wrap align-items-center justify-content-between gap-2 border-secondary py-2 bg-transparent">
+          <h6 className="mb-0 text-light fw-bold d-flex align-items-center gap-2">
+            <BarChart3 size={18} className="text-primary" />
             {t("Finance Report")}
-          </h5>
+          </h6>
           <div className="d-flex align-items-center gap-3">
             {report.data_since && (
               <span className="text-muted small">
@@ -172,7 +170,7 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
             </Form.Select>
           </div>
         </Card.Header>
-        <Card.Body>
+        <Card.Body className="p-3">
           <Row className="g-3">
             {report.wallet_visible && (
               <>
