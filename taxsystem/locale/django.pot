@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Taxsystem\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-taxsystem/\n"
-"POT-Creation-Date: 2026-12-13 20:23+0100\n"
+"POT-Creation-Date: 2026-12-19 12:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -173,16 +173,16 @@ msgstr ""
 #: taxsystem/api/filters.py:56 taxsystem/api/filters.py:122
 #: taxsystem/api/filters.py:179 taxsystem/api/filters.py:230
 #: taxsystem/api/filters.py:283 taxsystem/api/filters.py:336
-#: taxsystem/api/groups.py:42 taxsystem/api/groups.py:96
-#: taxsystem/api/groups.py:140 taxsystem/api/groups.py:167
-#: taxsystem/api/logs.py:44 taxsystem/api/manage.py:85
-#: taxsystem/api/manage.py:150 taxsystem/api/manage.py:238
-#: taxsystem/api/manage.py:300 taxsystem/api/manage.py:370
-#: taxsystem/api/manage.py:385 taxsystem/api/manage.py:412
-#: taxsystem/api/manage.py:432 taxsystem/api/payments.py:310
-#: taxsystem/api/payments.py:398 taxsystem/api/payments.py:541
-#: taxsystem/api/payments.py:603 taxsystem/api/payments.py:695
-#: taxsystem/api/payments.py:725
+#: taxsystem/api/finance.py:51 taxsystem/api/groups.py:42
+#: taxsystem/api/groups.py:96 taxsystem/api/groups.py:140
+#: taxsystem/api/groups.py:167 taxsystem/api/logs.py:44
+#: taxsystem/api/manage.py:85 taxsystem/api/manage.py:150
+#: taxsystem/api/manage.py:238 taxsystem/api/manage.py:300
+#: taxsystem/api/manage.py:370 taxsystem/api/manage.py:385
+#: taxsystem/api/manage.py:412 taxsystem/api/manage.py:432
+#: taxsystem/api/payments.py:310 taxsystem/api/payments.py:398
+#: taxsystem/api/payments.py:541 taxsystem/api/payments.py:603
+#: taxsystem/api/payments.py:695 taxsystem/api/payments.py:725
 msgid "Owner not Found."
 msgstr ""
 
@@ -190,16 +190,17 @@ msgstr ""
 #: taxsystem/api/filters.py:60 taxsystem/api/filters.py:126
 #: taxsystem/api/filters.py:182 taxsystem/api/filters.py:234
 #: taxsystem/api/filters.py:287 taxsystem/api/filters.py:340
-#: taxsystem/api/groups.py:45 taxsystem/api/groups.py:100
-#: taxsystem/api/groups.py:144 taxsystem/api/groups.py:171
-#: taxsystem/api/logs.py:47 taxsystem/api/manage.py:88
-#: taxsystem/api/manage.py:153 taxsystem/api/manage.py:242
-#: taxsystem/api/manage.py:304 taxsystem/api/manage.py:372
-#: taxsystem/api/manage.py:414 taxsystem/api/payments.py:312
-#: taxsystem/api/payments.py:321 taxsystem/api/payments.py:410
-#: taxsystem/api/payments.py:516 taxsystem/api/payments.py:543
-#: taxsystem/api/payments.py:550 taxsystem/api/payments.py:607
-#: taxsystem/api/payments.py:697 taxsystem/api/payments.py:727
+#: taxsystem/api/finance.py:54 taxsystem/api/groups.py:45
+#: taxsystem/api/groups.py:100 taxsystem/api/groups.py:144
+#: taxsystem/api/groups.py:171 taxsystem/api/logs.py:47
+#: taxsystem/api/manage.py:88 taxsystem/api/manage.py:153
+#: taxsystem/api/manage.py:242 taxsystem/api/manage.py:304
+#: taxsystem/api/manage.py:372 taxsystem/api/manage.py:414
+#: taxsystem/api/payments.py:312 taxsystem/api/payments.py:321
+#: taxsystem/api/payments.py:410 taxsystem/api/payments.py:516
+#: taxsystem/api/payments.py:543 taxsystem/api/payments.py:550
+#: taxsystem/api/payments.py:607 taxsystem/api/payments.py:697
+#: taxsystem/api/payments.py:727
 msgid "Permission Denied."
 msgstr ""
 
