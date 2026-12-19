@@ -30,7 +30,7 @@ Section Order:
 
 ### Added
 
-- Finance report tab for corporation and alliance owners: monthly income, expenses and taxes, income by category, wallet divisions and tax account states (alliance: holding wallet only with manage access to the holding corporation)
+- Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts
 
 ## [5.4.1] - 2026-12-13
 
