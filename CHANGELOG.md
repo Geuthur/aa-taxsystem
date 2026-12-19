@@ -28,10 +28,16 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.5.0] - 2026-12-19
+
 ### Added
 
 - Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts, with the same card style as the dashboard statistics
 - README: finance report in the feature list and screenshots
+
+### Changed
+
+- German translation of the finance report (Weblate)
 
 ## [5.4.1] - 2026-12-13
 
@@ -1269,5 +1275,6 @@ python manage.py taxsystem_migrate_payments
 [5.3.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.2.0...v5.3.0 "v5.3.0"
 [5.4.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.3.0...v5.4.0 "v5.4.0"
 [5.4.1]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.0...v5.4.1 "v5.4.1"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.1...HEAD "In Development"
+[5.5.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.1...v5.5.0 "v5.5.0"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.5.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
