@@ -26,15 +26,16 @@ ______________________________________________________________________
 
 ## ✨ Features
 
-|     | Area                | What you get                                                                                                                                     |
-| :-: | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🏢  | **Owners**          | Corporations and alliances, each with a fixed tax amount and tax period (days), wallet divisions and an update status per data section           |
-| 💳  | **Payments**        | Payments are read from the corporation wallet journal. Filter sets (amount or reason, exact or contains) approve matching payments automatically |
-| ✅  | **Approval**        | Payments without a matching filter wait for a reviewer: approve, reject or undo. Custom payments can be added to a tax account by hand           |
-| 🧾  | **Tax accounts**    | Per member: status (active, inactive, deactivated, missing), deposit, paid or unpaid, next due date and a history of deductions and payments     |
-| 👥  | **Members**         | Registered and unregistered members, alts, members who left (missing), removal of missing members                                                |
-| 🆓  | **Tax-free groups** | Alliance Auth groups whose members are not taxed                                                                                                 |
-| 📜  | **History**         | Log of changes made in the administration                                                                                                        |
+|     | Area                | What you get                                                                                                                                          |
+| :-: | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🏢  | **Owners**          | Corporations and alliances, each with a fixed tax amount and tax period (days), wallet divisions and an update status per data section                |
+| 💳  | **Payments**        | Payments are read from the corporation wallet journal. Filter sets (amount or reason, exact or contains) approve matching payments automatically      |
+| ✅  | **Approval**        | Payments without a matching filter wait for a reviewer: approve, reject or undo. Custom payments can be added to a tax account by hand                |
+| 🧾  | **Tax accounts**    | Per member: status (active, inactive, deactivated, missing), deposit, paid or unpaid, next due date and a history of deductions and payments          |
+| 📊  | **Finance report**  | Monthly income, expenses and net result of the corporation wallet, income by category, wallet divisions and tax accounts by status, also per alliance |
+| 👥  | **Members**         | Registered and unregistered members, alts, members who left (missing), removal of missing members                                                     |
+| 🆓  | **Tax-free groups** | Alliance Auth groups whose members are not taxed                                                                                                      |
+| 📜  | **History**         | Log of changes made in the administration                                                                                                             |
 
 **Everywhere**
 
@@ -47,6 +48,9 @@ ______________________________________________________________________
 ## 📸 Screenshots
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/financereport.png" alt="Finance Report" width="820"><br><b>Finance report</b></td>
+  </tr>
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/payments.png" alt="Payments" width="400"><br><b>Payments</b></td>
     <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-taxsystem/master/docs/images/paymentdetails.png" alt="Payment Details" width="400"><br><b>Payment details</b></td>
