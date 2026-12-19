@@ -13,6 +13,7 @@ from taxsystem.api import (
     administration,
     corporation,
     filters,
+    finance,
     general,
     groups,
     logs,
@@ -42,6 +43,7 @@ def setup(ninja_api):
     filters.FilterApiEndpoints(ninja_api)
     groups.GroupsApiEndpoints(ninja_api)
     administration.AdministrationApiEndpoints(ninja_api)
+    finance.FinanceApiEndpoints(ninja_api)
 
 
 # Initialize API endpoints
