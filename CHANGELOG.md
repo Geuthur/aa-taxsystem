@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts
+
 ## [5.4.1] - 2026-12-13
 
 ### Fixed

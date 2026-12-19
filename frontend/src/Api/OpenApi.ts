@@ -842,6 +842,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/taxsystem/api/owner/{owner_id}/manage/finance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Finance report of a corporation or alliance owner
+         * @description Income, expenses and taxes of an owner per month, by category and
+         *     by wallet division, plus the state of its tax accounts.
+         *
+         *     An alliance owner reports the wallet of its holding corporation,
+         *     but only to users with manage access to that corporation; others
+         *     get the tax figures only (`wallet_visible` false).
+         *     Needs manage access to the owner.
+         *
+         *     Args:
+         *         owner_id: EVE corporation or alliance ID of the owner
+         *         months: Number of calendar months, including the current one (1-24)
+         */
+        get: operations["taxsystem_api_finance_get_finance_report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1725,6 +1755,91 @@ export interface components {
              * @default false
              */
             force_refresh: boolean;
+        };
+        /**
+         * FinanceAccountsBucketSchema
+         * @description Number of tax accounts in a state and the sum of their deposits.
+         */
+        FinanceAccountsBucketSchema: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "paid" | "unpaid" | "tax_free" | "inactive";
+            /** Accounts */
+            accounts: number;
+            /** Deposit */
+            deposit: number;
+        };
+        /**
+         * FinanceCategorySchema
+         * @description Income and expenses of one category of wallet journal ref types.
+         */
+        FinanceCategorySchema: {
+            /** Category */
+            category: string;
+            /** Income */
+            income: number;
+            /** Expenses */
+            expenses: number;
+        };
+        /**
+         * FinanceDivisionSchema
+         * @description Balance of a wallet division and its result in the current month.
+         */
+        FinanceDivisionSchema: {
+            /** Name */
+            name: string;
+            /** Balance */
+            balance: number;
+            /** Net */
+            net: number;
+        };
+        /**
+         * FinanceMonthSchema
+         * @description Income and expenses of one calendar month.
+         */
+        FinanceMonthSchema: {
+            /** Month */
+            month: string;
+            /** Income */
+            income: number;
+            /** Expenses */
+            expenses: number;
+            /** Net */
+            net: number;
+            /** Tax Collected */
+            tax_collected: number;
+            /** Tax Due */
+            tax_due: number;
+        };
+        /**
+         * FinanceReportResponse
+         * @description Finance report of a corporation or alliance owner.
+         */
+        FinanceReportResponse: {
+            owner: components["schemas"]["OwnerSchema"];
+            /**
+             * Wallet Visible
+             * @default true
+             */
+            wallet_visible: boolean;
+            /** Data Since */
+            data_since?: string | null;
+            /** Total Balance */
+            total_balance: number;
+            /** Months */
+            months: components["schemas"]["FinanceMonthSchema"][];
+            /** Categories */
+            categories: components["schemas"]["FinanceCategorySchema"][];
+            /** Divisions */
+            divisions: components["schemas"]["FinanceDivisionSchema"][];
+            /** Tax Accounts */
+            tax_accounts: components["schemas"]["FinanceAccountsBucketSchema"][];
+            /** Outstanding */
+            outstanding: number;
+            /** Outstanding Accounts */
+            outstanding_accounts: number;
         };
     };
     responses: never;
@@ -3462,6 +3577,48 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+        };
+    };
+    taxsystem_api_finance_get_finance_report: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: never;
+            path: {
+                owner_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinanceReportResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

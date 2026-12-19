@@ -2719,6 +2719,74 @@
           }
         ]
       }
+    },
+    "/taxsystem/api/owner/{owner_id}/manage/finance/": {
+      "get": {
+        "operationId": "taxsystem_api_finance_get_finance_report",
+        "summary": "Finance report of a corporation or alliance owner",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner_id",
+            "schema": {
+              "title": "Owner Id",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "months",
+            "schema": {
+              "default": 12,
+              "title": "Months",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinanceReportResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Income, expenses and taxes of an owner per month, by category and\nby wallet division, plus the state of its tax accounts.\n\nAn alliance owner reports the wallet of its holding corporation,\nbut only to users with manage access to that corporation; others\nget the tax figures only (`wallet_visible` false).\nNeeds manage access to the owner.\n\nArgs:\n    owner_id: EVE corporation or alliance ID of the owner\n    months: Number of calendar months, including the current one (1-24)",
+        "tags": [
+          "Finance"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -4866,6 +4934,200 @@
           "target"
         ],
         "title": "AdminUpdateRequest",
+        "type": "object"
+      },
+      "FinanceAccountsBucketSchema": {
+        "description": "Number of tax accounts in a state and the sum of their deposits.",
+        "properties": {
+          "status": {
+            "enum": [
+              "paid",
+              "unpaid",
+              "tax_free",
+              "inactive"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "accounts": {
+            "title": "Accounts",
+            "type": "integer"
+          },
+          "deposit": {
+            "title": "Deposit",
+            "type": "number"
+          }
+        },
+        "required": [
+          "status",
+          "accounts",
+          "deposit"
+        ],
+        "title": "FinanceAccountsBucketSchema",
+        "type": "object"
+      },
+      "FinanceCategorySchema": {
+        "description": "Income and expenses of one category of wallet journal ref types.",
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "income": {
+            "title": "Income",
+            "type": "number"
+          },
+          "expenses": {
+            "title": "Expenses",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "income",
+          "expenses"
+        ],
+        "title": "FinanceCategorySchema",
+        "type": "object"
+      },
+      "FinanceDivisionSchema": {
+        "description": "Balance of a wallet division and its result in the current month.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "balance": {
+            "title": "Balance",
+            "type": "number"
+          },
+          "net": {
+            "title": "Net",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "balance",
+          "net"
+        ],
+        "title": "FinanceDivisionSchema",
+        "type": "object"
+      },
+      "FinanceMonthSchema": {
+        "description": "Income and expenses of one calendar month.",
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "income": {
+            "title": "Income",
+            "type": "number"
+          },
+          "expenses": {
+            "title": "Expenses",
+            "type": "number"
+          },
+          "net": {
+            "title": "Net",
+            "type": "number"
+          },
+          "tax_collected": {
+            "title": "Tax Collected",
+            "type": "number"
+          },
+          "tax_due": {
+            "title": "Tax Due",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "income",
+          "expenses",
+          "net",
+          "tax_collected",
+          "tax_due"
+        ],
+        "title": "FinanceMonthSchema",
+        "type": "object"
+      },
+      "FinanceReportResponse": {
+        "description": "Finance report of a corporation or alliance owner.",
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/OwnerSchema"
+          },
+          "wallet_visible": {
+            "default": true,
+            "title": "Wallet Visible",
+            "type": "boolean"
+          },
+          "data_since": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Since"
+          },
+          "total_balance": {
+            "title": "Total Balance",
+            "type": "number"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/FinanceMonthSchema"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/FinanceCategorySchema"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "divisions": {
+            "items": {
+              "$ref": "#/components/schemas/FinanceDivisionSchema"
+            },
+            "title": "Divisions",
+            "type": "array"
+          },
+          "tax_accounts": {
+            "items": {
+              "$ref": "#/components/schemas/FinanceAccountsBucketSchema"
+            },
+            "title": "Tax Accounts",
+            "type": "array"
+          },
+          "outstanding": {
+            "title": "Outstanding",
+            "type": "number"
+          },
+          "outstanding_accounts": {
+            "title": "Outstanding Accounts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "owner",
+          "total_balance",
+          "months",
+          "categories",
+          "divisions",
+          "tax_accounts",
+          "outstanding",
+          "outstanding_accounts"
+        ],
+        "title": "FinanceReportResponse",
         "type": "object"
       }
     },

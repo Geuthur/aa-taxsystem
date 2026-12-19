@@ -410,3 +410,53 @@ class TaxOwnerSettingSchema(Schema):
     last_sync: str | None = None
     error_message: str | None = None
     sections: list[OwnerSectionSchema] = []
+
+
+class FinanceMonthSchema(Schema):
+    """Income and expenses of one calendar month."""
+
+    month: str
+    income: float
+    expenses: float
+    net: float
+    tax_collected: float
+    tax_due: float
+
+
+class FinanceCategorySchema(Schema):
+    """Income and expenses of one category of wallet journal ref types."""
+
+    category: str
+    income: float
+    expenses: float
+
+
+class FinanceDivisionSchema(Schema):
+    """Balance of a wallet division and its result in the current month."""
+
+    name: str
+    balance: float
+    net: float
+
+
+class FinanceAccountsBucketSchema(Schema):
+    """Number of tax accounts in a state and the sum of their deposits."""
+
+    status: Literal["paid", "unpaid", "tax_free", "inactive"]
+    accounts: int
+    deposit: float
+
+
+class FinanceReportResponse(Schema):
+    """Finance report of a corporation or alliance owner."""
+
+    owner: OwnerSchema
+    wallet_visible: bool = True
+    data_since: datetime | None = None
+    total_balance: float
+    months: list[FinanceMonthSchema]
+    categories: list[FinanceCategorySchema]
+    divisions: list[FinanceDivisionSchema]
+    tax_accounts: list[FinanceAccountsBucketSchema]
+    outstanding: float
+    outstanding_accounts: int

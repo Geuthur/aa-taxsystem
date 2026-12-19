@@ -7,6 +7,7 @@ export const OWNER_TABS = [
   "filters",
   "groups",
   "history",
+  "finance",
 ] as const;
 
 export type OwnerTab = (typeof OWNER_TABS)[number];

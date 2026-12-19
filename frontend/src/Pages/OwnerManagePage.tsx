@@ -1,5 +1,5 @@
 // React
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 // Third Party
@@ -35,6 +35,9 @@ import {
 } from "@/Components/OwnerManage";
 import { useDashboard, useUpdateOwnerSettings } from "@/Components/OwnerManage/Hooks";
 import { useOwnerTabState } from "@/Hooks/useTaxsystemState";
+
+// The finance report brings the chart library, load it only when its tab opens
+const FinanceTab = lazy(() => import("@/Components/OwnerManage/Tabs/FinanceTab"));
 
 interface OwnerManagePageProps {
   ownerIdOverride?: number;
@@ -351,6 +354,16 @@ export function OwnerManagePage({ ownerIdOverride, onBack }: OwnerManagePageProp
               {t("Tax Accounts")}
             </Nav.Link>
           </Nav.Item>
+          <Nav.Item>
+            <Nav.Link
+              active={activeTab === "finance"}
+              onClick={() => setActiveTab("finance")}
+              className="d-flex align-items-center gap-2"
+            >
+              <BarChart3 size={16} />
+              {t("Finance")}
+            </Nav.Link>
+          </Nav.Item>
           {isCorp && (
             <Nav.Item>
               <Nav.Link
@@ -400,6 +413,11 @@ export function OwnerManagePage({ ownerIdOverride, onBack }: OwnerManagePageProp
         {activeTab === "filters" && <FiltersTab ownerId={numericOwnerId} />}
         {activeTab === "groups" && <GroupsTab ownerId={numericOwnerId} />}
         {activeTab === "history" && <HistoryTab ownerId={numericOwnerId} />}
+        {activeTab === "finance" && (
+          <Suspense fallback={<div className="text-center py-5"><Spinner animation="border" variant="primary" /></div>}>
+            <FinanceTab ownerId={numericOwnerId} />
+          </Suspense>
+        )}
       </div>
 
       {/* Tax Configuration Modal via BaseModal */}
