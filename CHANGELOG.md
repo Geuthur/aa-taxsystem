@@ -31,6 +31,7 @@ Section Order:
 ### Added
 
 - Finance report tab for corporations and alliances: monthly income, expenses and taxes, categories, wallet divisions and tax accounts
+- README: finance report in the feature list and screenshots
 
 ## [5.4.1] - 2026-12-13
 
