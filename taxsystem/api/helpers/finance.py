@@ -176,21 +176,27 @@ def get_wallet_journal(corporation: CorporationOwner, since: datetime):
 
 
 def get_finance_months(
-    owner: CorporationOwner | AllianceOwner, month_starts: list[datetime]
+    owner: CorporationOwner | AllianceOwner,
+    month_starts: list[datetime],
+    include_wallet: bool = True,
 ) -> list[FinanceMonthSchema]:
-    """Income, expenses and taxes of the owner per calendar month."""
-    since = month_starts[0]
-    journal = get_wallet_journal(get_wallet_corporation(owner), since)
+    """Income, expenses and taxes of the owner per calendar month.
 
-    wallet = {
-        _month_key(row["month"]): row
-        for row in journal.annotate(month=TruncMonth("date"))
-        .values("month")
-        .annotate(
-            income=Sum("amount", filter=Q(amount__gt=0)),
-            expenses=Sum("amount", filter=Q(amount__lt=0)),
-        )
-    }
+    Without ``include_wallet`` income and expenses stay 0, only taxes are reported.
+    """
+    since = month_starts[0]
+    wallet = {}
+    if include_wallet:
+        journal = get_wallet_journal(get_wallet_corporation(owner), since)
+        wallet = {
+            _month_key(row["month"]): row
+            for row in journal.annotate(month=TruncMonth("date"))
+            .values("month")
+            .annotate(
+                income=Sum("amount", filter=Q(amount__gt=0)),
+                expenses=Sum("amount", filter=Q(amount__lt=0)),
+            )
+        }
     collected = {
         _month_key(row["month"]): row["total"]
         for row in owner.payment_model.objects.filter(

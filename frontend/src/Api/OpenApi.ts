@@ -854,7 +854,9 @@ export interface paths {
          * @description Income, expenses and taxes of an owner per month, by category and
          *     by wallet division, plus the state of its tax accounts.
          *
-         *     An alliance owner reports the wallet of its holding corporation.
+         *     An alliance owner reports the wallet of its holding corporation,
+         *     but only to users with manage access to that corporation; others
+         *     get the tax figures only (`wallet_visible` false).
          *     Needs manage access to the owner.
          *
          *     Args:
@@ -1817,6 +1819,11 @@ export interface components {
          */
         FinanceReportResponse: {
             owner: components["schemas"]["OwnerSchema"];
+            /**
+             * Wallet Visible
+             * @default true
+             */
+            wallet_visible: boolean;
             /** Data Since */
             data_since?: string | null;
             /** Total Balance */

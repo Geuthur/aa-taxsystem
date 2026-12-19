@@ -235,6 +235,40 @@ class TestFinanceReportEndpoint(AuthTestCase):
         data = self.client.get(self._url(alliance.eve_id)).json()
 
         self.assertEqual(data["owner"]["owner_type"], "alliance")
+        self.assertTrue(data["wallet_visible"])
         self.assertEqual(data["total_balance"], 7000)
         self.assertEqual(data["months"][-1]["income"], 1300)
         self.assertEqual(data["tax_accounts"][0]["accounts"], 0)
+
+    def test_get_finance_report_should_hide_holding_wallet_without_corp_access(self):
+        # Test Data
+        alliance = AllianceOwnerFactory(user=self.manager)
+        alliance_manager = UserMainFactory(
+            permissions__=[BASIC, "taxsystem.manage_alliances"]
+        )
+        self.client.force_login(alliance_manager)
+
+        # Test Action
+        response = self.client.get(self._url(alliance.eve_id))
+
+        # Expected Result
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        data = response.json()
+        self.assertFalse(data["wallet_visible"])
+        self.assertIsNone(data["data_since"])
+        self.assertEqual(data["total_balance"], 0)
+        self.assertEqual(data["divisions"], [])
+        self.assertEqual(data["categories"], [])
+        self.assertEqual(data["months"][-1]["income"], 0)
+        self.assertEqual(len(data["tax_accounts"]), 4)
+
+    def test_get_finance_report_should_deny_corp_manager_for_foreign_alliance(self):
+        # Test Data
+        alliance = AllianceOwnerFactory(user=self.manager)
+        self.client.force_login(self.manager)
+
+        # Test Action
+        response = self.client.get(self._url(alliance.eve_id))
+
+        # Expected Result
+        self.assertEqual(response.status_code, HTTPStatus.FORBIDDEN)

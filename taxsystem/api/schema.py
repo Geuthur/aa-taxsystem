@@ -451,6 +451,7 @@ class FinanceReportResponse(Schema):
     """Finance report of a corporation or alliance owner."""
 
     owner: OwnerSchema
+    wallet_visible: bool = True
     data_since: datetime | None = None
     total_balance: float
     months: list[FinanceMonthSchema]

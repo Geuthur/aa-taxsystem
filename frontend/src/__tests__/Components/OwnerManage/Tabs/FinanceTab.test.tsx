@@ -18,6 +18,7 @@ vi.mock("@/Api/calls/finance", async (importOriginal) => {
 
 const report: FinanceReportResponse = {
   owner: { owner_id: 98000001, owner_name: "Test Corp", owner_type: "corporation" },
+  wallet_visible: true,
   data_since: "2025-01-01T00:00:00Z",
   total_balance: 7000,
   months: [
@@ -99,6 +100,25 @@ describe("FinanceTab", () => {
 
     // Expected Result
     expect(financeCalls.loadFinanceReport).toHaveBeenLastCalledWith(98000001, 6);
+  });
+
+  it("should show only the tax figures when the wallet is not visible", async () => {
+    // Test Data
+    vi.mocked(financeCalls.loadFinanceReport).mockResolvedValue({
+      ...report,
+      wallet_visible: false,
+      divisions: [],
+      categories: [],
+    });
+
+    // Test Action
+    renderComponent();
+
+    // Expected Result
+    expect(await screen.findByText(/only shown to users who can manage that corporation/)).toBeInTheDocument();
+    expect(screen.queryByTestId("chart")).not.toBeInTheDocument();
+    expect(screen.queryByText("Wallet divisions")).not.toBeInTheDocument();
+    expect(screen.getByText("In arrears")).toBeInTheDocument();
   });
 
   it("should show the error message of the API", async () => {

@@ -2777,7 +2777,7 @@
             }
           }
         },
-        "description": "Income, expenses and taxes of an owner per month, by category and\nby wallet division, plus the state of its tax accounts.\n\nAn alliance owner reports the wallet of its holding corporation.\nNeeds manage access to the owner.\n\nArgs:\n    owner_id: EVE corporation or alliance ID of the owner\n    months: Number of calendar months, including the current one (1-24)",
+        "description": "Income, expenses and taxes of an owner per month, by category and\nby wallet division, plus the state of its tax accounts.\n\nAn alliance owner reports the wallet of its holding corporation,\nbut only to users with manage access to that corporation; others\nget the tax figures only (`wallet_visible` false).\nNeeds manage access to the owner.\n\nArgs:\n    owner_id: EVE corporation or alliance ID of the owner\n    months: Number of calendar months, including the current one (1-24)",
         "tags": [
           "Finance"
         ],
@@ -5058,6 +5058,11 @@
         "properties": {
           "owner": {
             "$ref": "#/components/schemas/OwnerSchema"
+          },
+          "wallet_visible": {
+            "default": true,
+            "title": "Wallet Visible",
+            "type": "boolean"
           },
           "data_since": {
             "anyOf": [

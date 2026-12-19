@@ -174,30 +174,34 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
         </Card.Header>
         <Card.Body>
           <Row className="g-3">
-            <Col xs={12} sm={6} xl>
-              <Kpi
-                label={t("Income · {{month}}", { month: currentLabel })}
-                value={formatAmount(current.income)}
-                valueClass="text-info"
-                hint={changeHint(incomeChange)}
-              />
-            </Col>
-            <Col xs={12} sm={6} xl>
-              <Kpi
-                label={t("Expenses · {{month}}", { month: currentLabel })}
-                value={formatAmount(current.expenses)}
-                valueClass="text-warning"
-                hint={changeHint(expensesChange)}
-              />
-            </Col>
-            <Col xs={12} sm={6} xl>
-              <Kpi
-                label={t("Net result · {{month}}", { month: currentLabel })}
-                value={formatAmount(current.net)}
-                valueClass={balanceClass(current.net)}
-                hint={t("Period: {{value}}", { value: formatAmount(periodNet) })}
-              />
-            </Col>
+            {report.wallet_visible && (
+              <>
+                <Col xs={12} sm={6} xl>
+                  <Kpi
+                    label={t("Income · {{month}}", { month: currentLabel })}
+                    value={formatAmount(current.income)}
+                    valueClass="text-info"
+                    hint={changeHint(incomeChange)}
+                  />
+                </Col>
+                <Col xs={12} sm={6} xl>
+                  <Kpi
+                    label={t("Expenses · {{month}}", { month: currentLabel })}
+                    value={formatAmount(current.expenses)}
+                    valueClass="text-warning"
+                    hint={changeHint(expensesChange)}
+                  />
+                </Col>
+                <Col xs={12} sm={6} xl>
+                  <Kpi
+                    label={t("Net result · {{month}}", { month: currentLabel })}
+                    value={formatAmount(current.net)}
+                    valueClass={balanceClass(current.net)}
+                    hint={t("Period: {{value}}", { value: formatAmount(periodNet) })}
+                  />
+                </Col>
+              </>
+            )}
             <Col xs={12} sm={6} xl>
               <Kpi
                 label={t("Tax collected · {{month}}", { month: currentLabel })}
@@ -221,44 +225,50 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
         </Card.Body>
       </Card>
 
-      <Row className="g-3">
-        <Col xs={12} xl={8}>
-          <Card className="bg-dark border-secondary h-100 p-3">
-            <h6 className="mb-2">{t("Income vs expenses per month")}</h6>
-            <Chart options={chartOptions} series={chartSeries} type="line" height={360} />
-          </Card>
-        </Col>
-        <Col xs={12} xl={4}>
-          <Card className="bg-dark border-secondary h-100 p-3">
-            <h6 className="mb-3">{t("Income and expenses by category")}</h6>
-            {categories.length === 0 ? (
-              <div className="text-muted small">{t("No wallet data in this period.")}</div>
-            ) : (
-              <div className="d-flex flex-column gap-2">
-                {categories.map((category) => {
-                  const share = totalIncome > 0 ? Math.round((category.income / totalIncome) * 100) : 0;
-                  return (
-                    <div key={category.category}>
-                      <div className="d-flex justify-content-between small mb-1">
-                        <span>{categoryLabels[category.category] ?? category.category}</span>
-                        <span className="text-muted">
-                          {formatAmount(category.income)} · {share}%
-                          {category.expenses > 0 && (
-                            <span className="text-danger ms-2" title={t("Expenses")}>
-                              -{formatAmount(category.expenses)}
-                            </span>
-                          )}
-                        </span>
+      {report.wallet_visible ? (
+        <Row className="g-3">
+          <Col xs={12} xl={8}>
+            <Card className="bg-dark border-secondary h-100 p-3">
+              <h6 className="mb-2">{t("Income vs expenses per month")}</h6>
+              <Chart options={chartOptions} series={chartSeries} type="line" height={360} />
+            </Card>
+          </Col>
+          <Col xs={12} xl={4}>
+            <Card className="bg-dark border-secondary h-100 p-3">
+              <h6 className="mb-3">{t("Income and expenses by category")}</h6>
+              {categories.length === 0 ? (
+                <div className="text-muted small">{t("No wallet data in this period.")}</div>
+              ) : (
+                <div className="d-flex flex-column gap-2">
+                  {categories.map((category) => {
+                    const share = totalIncome > 0 ? Math.round((category.income / totalIncome) * 100) : 0;
+                    return (
+                      <div key={category.category}>
+                        <div className="d-flex justify-content-between small mb-1">
+                          <span>{categoryLabels[category.category] ?? category.category}</span>
+                          <span className="text-muted">
+                            {formatAmount(category.income)} · {share}%
+                            {category.expenses > 0 && (
+                              <span className="text-danger ms-2" title={t("Expenses")}>
+                                -{formatAmount(category.expenses)}
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                        <ProgressBar now={share} variant="primary" style={{ height: 8 }} aria-label={categoryLabels[category.category]} />
                       </div>
-                      <ProgressBar now={share} variant="primary" style={{ height: 8 }} aria-label={categoryLabels[category.category]} />
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </Card>
-        </Col>
-      </Row>
+                    );
+                  })}
+                </div>
+              )}
+            </Card>
+          </Col>
+        </Row>
+      ) : (
+        <Alert variant="info" className="mb-0">
+          {t("The wallet of the holding corporation is only shown to users who can manage that corporation.")}
+        </Alert>
+      )}
 
       <Row className="g-3">
         <Col xs={12} lg={6}>
@@ -286,40 +296,42 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
             </Table>
           </Card>
         </Col>
-        <Col xs={12} lg={6}>
-          <Card className="bg-dark border-secondary h-100 p-3">
-            <h6 className="mb-2">{t("Wallet divisions")}</h6>
-            <Table variant="dark" size="sm" className="mb-0 align-middle">
-              <thead>
-                <tr>
-                  <th scope="col">{t("Division")}</th>
-                  <th scope="col" className="text-end">{t("Balance")}</th>
-                  <th scope="col" className="text-end">{t("Net · {{month}}", { month: currentLabel })}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {report.divisions.map((division) => (
-                  <tr key={division.name}>
-                    <th scope="row" className="fw-normal">{division.name}</th>
-                    <td className="text-end">{formatAmount(division.balance)}</td>
-                    <td className={`text-end ${balanceClass(division.net)}`}>
-                      {formatAmount(division.net)}
+        {report.wallet_visible && (
+          <Col xs={12} lg={6}>
+            <Card className="bg-dark border-secondary h-100 p-3">
+              <h6 className="mb-2">{t("Wallet divisions")}</h6>
+              <Table variant="dark" size="sm" className="mb-0 align-middle">
+                <thead>
+                  <tr>
+                    <th scope="col">{t("Division")}</th>
+                    <th scope="col" className="text-end">{t("Balance")}</th>
+                    <th scope="col" className="text-end">{t("Net · {{month}}", { month: currentLabel })}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.divisions.map((division) => (
+                    <tr key={division.name}>
+                      <th scope="row" className="fw-normal">{division.name}</th>
+                      <td className="text-end">{formatAmount(division.balance)}</td>
+                      <td className={`text-end ${balanceClass(division.net)}`}>
+                        {formatAmount(division.net)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">{t("Total")}</th>
+                    <td className="text-end fw-bold">{formatAmount(report.total_balance)}</td>
+                    <td className={`text-end fw-bold ${balanceClass(divisionsNet)}`}>
+                      {formatAmount(divisionsNet)}
                     </td>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row">{t("Total")}</th>
-                  <td className="text-end fw-bold">{formatAmount(report.total_balance)}</td>
-                  <td className={`text-end fw-bold ${balanceClass(divisionsNet)}`}>
-                    {formatAmount(divisionsNet)}
-                  </td>
-                </tr>
-              </tfoot>
-            </Table>
-          </Card>
-        </Col>
+                </tfoot>
+              </Table>
+            </Card>
+          </Col>
+        )}
       </Row>
     </div>
   );
