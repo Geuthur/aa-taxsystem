@@ -140,7 +140,7 @@ def get_wallet_corporation(
 
 def get_month_starts(months: int, now: datetime | None = None) -> list[datetime]:
     """Return the first moment of the last ``months`` calendar months, oldest first."""
-    now = now or timezone.now()
+    now = timezone.localtime(now or timezone.now())
     year, month = now.year, now.month
     starts = []
     for _i in range(months):

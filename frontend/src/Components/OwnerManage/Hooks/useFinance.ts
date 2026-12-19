@@ -1,5 +1,5 @@
 // Third Party
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 // AA TaxSystem
 import { financeQueryKeys, loadFinanceReport } from "@/Api/calls/finance";
@@ -10,5 +10,7 @@ export function useFinanceReport(ownerId: number, months: number) {
     queryKey: financeQueryKeys.report(ownerId, months),
     queryFn: () => loadFinanceReport(ownerId, months),
     enabled: ownerId > 0,
+    // Keep the report (and the period select) on screen while another period loads
+    placeholderData: keepPreviousData,
   });
 }
