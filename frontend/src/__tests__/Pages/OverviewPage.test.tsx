@@ -141,4 +141,20 @@ describe("OverviewPage in aa-taxsystem", () => {
     expect(accountLinks[0]).not.toHaveClass("aa-menu-badge-pulse");
     expect(accountLinks[1].querySelector(".aa-menu-badge-pulse")).toBeNull();
   });
+
+  it("renders the open invoice count on the Payments button for managers", async () => {
+    // Test Data
+    vi.mocked(overviewCalls.loadOverview).mockResolvedValue(mockOverview);
+
+    // Test Action
+    renderPage();
+    await screen.findByText("Alliance One");
+
+    // Expected Result - Corp One has 2 open invoices, Alliance One has none
+    const paymentLinks = screen.getAllByRole("link", { name: /^payments/i });
+    expect(paymentLinks).toHaveLength(2);
+    expect(paymentLinks[0]).toHaveAccessibleName(/2 open invoices/i);
+    expect(paymentLinks[0].querySelector(".aa-menu-badge-pulse")).toHaveTextContent("2");
+    expect(paymentLinks[1].querySelector(".aa-menu-badge-pulse")).toBeNull();
+  });
 });

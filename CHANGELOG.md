@@ -31,6 +31,7 @@ Section Order:
 ### Added
 
 - Overview: pulsing "Due" badge on the Account button when the own tax account has an open payment
+- Overview: managers see the number of open invoices as a badge on the Payments button
 
 ## [5.5.0] - 2026-12-19
 

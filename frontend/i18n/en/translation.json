@@ -431,5 +431,7 @@
   "Income and expenses by category": "Income and expenses by category",
   "The wallet of the holding corporation is only shown to users who can manage that corporation.": "The wallet of the holding corporation is only shown to users who can manage that corporation.",
   "Due": "Due",
-  "Payment due": "Payment due"
+  "Payment due": "Payment due",
+  "{{count}} open invoices_one": "{{count}} open invoices",
+  "{{count}} open invoices_other": "{{count}} open invoices"
 }
