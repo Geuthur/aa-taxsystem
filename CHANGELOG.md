@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Overview: pulsing "Due" badge on the Account button when the own tax account has an open payment
+
 ## [5.5.0] - 2026-12-19
 
 ### Added

@@ -93,6 +93,7 @@ class OwnerOverviewSchema(Schema):
     open_invoices: int
     can_manage: bool
     has_errors: bool = False
+    payment_due: bool = False
 
 
 class OverviewSchema(Schema):

@@ -120,6 +120,12 @@ export function OverviewPage() {
                     >
                       <UserCheck size={14} />
                       {t("Account")}
+                      {owner.payment_due && (
+                        <span className="badge bg-danger ms-1 aa-menu-badge-pulse">
+                          <span aria-hidden="true">{t("Due")}</span>
+                          <span className="visually-hidden">{t("Payment due")}</span>
+                        </span>
+                      )}
                     </Link>
                     <Link
                       to={`payments/${owner.id}/`}
