@@ -32,6 +32,10 @@ Section Order:
 
 - Pages fit on phones: they no longer keep a minimum width of 640px
 
+### Changed
+
+- Frontend: aa-geuthur-react 2.1.0, more contrast for small texts, tables can be sorted with the keyboard, button styles come from the package
+
 ## [5.7.0] - 2026-12-20
 
 ### Changed
