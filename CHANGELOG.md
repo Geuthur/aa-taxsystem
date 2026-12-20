@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - Pages fit on phones: they no longer keep a minimum width of 640px
+- Dark blue buttons have readable text in the light theme
 
 ### Changed
 

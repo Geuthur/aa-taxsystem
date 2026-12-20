@@ -149,12 +149,12 @@ html[data-bs-theme="dark"] {
 /* ═══ BUTTONS (Bootstrap 5.3 + Theme Overrides) ════════════════════════════════ */
 .aa-react .btn-info {
     background-color: var(--aa-color-blue-dark);
-    color: var(--aa-color-white-light);
+    color: var(--aa-color-white);
     border-color: var(--aa-color-blue-light);
 }
 
 .aa-react .btn-info:hover:not(:disabled) {
-    background-color: var(--aa-color-blue-light) !important;
+    background-color: var(--aa-color-blue) !important;
     color: var(--aa-color-white) !important;
     border-color: var(--aa-color-blue-light) !important;
 }
