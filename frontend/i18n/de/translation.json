@@ -429,5 +429,9 @@
   "{{count}} account(s) in arrears_other": "{{count}} Konten im Rückstand",
   "Due: {{value}}": "Fällig: {{value}}",
   "Income and expenses by category": "Einnahmen und Ausgaben nach Kategorie",
-  "The wallet of the holding corporation is only shown to users who can manage that corporation.": "Das Wallet der Holding-Corporation sehen nur Nutzer, die diese Corporation verwalten dürfen."
+  "The wallet of the holding corporation is only shown to users who can manage that corporation.": "Das Wallet der Holding-Corporation sehen nur Nutzer, die diese Corporation verwalten dürfen.",
+  "Due": "Fällig",
+  "Payment due": "Zahlung fällig",
+  "{{count}} open invoices_one": "{{count}} offene Rechnung",
+  "{{count}} open invoices_other": "{{count}} offene Rechnungen"
 }
