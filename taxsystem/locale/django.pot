@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Taxsystem\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-taxsystem/\n"
-"POT-Creation-Date: 2026-12-19 12:33+0100\n"
+"POT-Creation-Date: 2026-12-20 10:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -344,11 +344,11 @@ msgstr ""
 msgid "No settings provided to update."
 msgstr ""
 
-#: taxsystem/api/overview.py:54 taxsystem/models/helpers/textchoices.py:123
+#: taxsystem/api/overview.py:68 taxsystem/models/helpers/textchoices.py:123
 msgid "Corporation"
 msgstr ""
 
-#: taxsystem/api/overview.py:88
+#: taxsystem/api/overview.py:104
 msgid "Alliance"
 msgstr ""
 
