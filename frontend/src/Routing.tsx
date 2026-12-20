@@ -27,7 +27,7 @@ function Routing() {
           <BrowserRouter>
             <NuqsAdapter>
               <Routes>
-                <Route path={`/${ProjectName}/`} element={<AuthBase className="d-flex flex-column gap-4" />}>
+                <Route path={`/${ProjectName}/`} element={<AuthBase className="d-flex flex-column gap-4" fluidOnSmallScreens />}>
                   <Route index element={<OverviewPage />} />
                   <Route path="account/" element={<AccountOverviewPage />} />
                   <Route path="account/:ownerId/" element={<AccountOverviewPage />} />

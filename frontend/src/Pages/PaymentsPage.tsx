@@ -132,7 +132,7 @@ export function PaymentsPage() {
 
       <div className="mt-3 p-3 aa-panel rounded">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div className="d-flex flex-wrap align-items-center gap-2">
+          <div className="d-flex flex-wrap align-items-center gap-2 mw-100">
             <SearchInput
             value={search}
             onChange={setSearch}
