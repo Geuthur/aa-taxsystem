@@ -1163,6 +1163,11 @@ export interface components {
              * @default false
              */
             has_errors: boolean;
+            /**
+             * Payment Due
+             * @default false
+             */
+            payment_due: boolean;
         };
         /** CharacterSchema */
         CharacterSchema: {

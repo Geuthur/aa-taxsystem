@@ -11,8 +11,21 @@ from django.utils.translation import gettext as _
 # AA TaxSystem
 from taxsystem.api import schema
 from taxsystem.helpers import eveonline
-from taxsystem.models.alliance import AllianceOwner
-from taxsystem.models.corporation import CorporationOwner
+from taxsystem.models.alliance import AllianceOwner, AlliancePaymentAccount
+from taxsystem.models.corporation import CorporationOwner, CorporationPaymentAccount
+from taxsystem.models.helpers.textchoices import AccountStatus
+from taxsystem.tasks import _needs_payment_notification
+
+
+def _due_owner_ids(account_model, user) -> set[int]:
+    """Return the owner pks where the user's active account needs a payment."""
+    return {
+        account.owner_id
+        for account in account_model.objects.filter(
+            user=user, status=AccountStatus.ACTIVE
+        ).select_related("owner")
+        if _needs_payment_notification(account)
+    }
 
 
 class ApiEndpoints:
@@ -40,6 +53,7 @@ class ApiEndpoints:
                 .order_by("eve_corporation__corporation_name")
             )
             manageable_corps = set(CorporationOwner.objects.manage_to(user))
+            corp_due_ids = _due_owner_ids(CorporationPaymentAccount, user)
             corp_error_ids = set(
                 CorporationOwner.objects.filter(
                     ts_corporation_update_status__is_success=False
@@ -64,6 +78,7 @@ class ApiEndpoints:
                         has_errors=(
                             corporation.eve_corporation.corporation_id in corp_error_ids
                         ),
+                        payment_due=corporation.pk in corp_due_ids,
                     )
                 )
 
@@ -74,6 +89,7 @@ class ApiEndpoints:
                 .order_by("eve_alliance__alliance_name")
             )
             manageable_allies = set(AllianceOwner.objects.manage_to(user))
+            alliance_due_ids = _due_owner_ids(AlliancePaymentAccount, user)
             alliance_error_ids = set(
                 AllianceOwner.objects.filter(
                     ts_alliance_update_status__is_success=False
@@ -98,6 +114,7 @@ class ApiEndpoints:
                         has_errors=(
                             alliance.eve_alliance.alliance_id in alliance_error_ids
                         ),
+                        payment_due=alliance.pk in alliance_due_ids,
                     )
                 )
 

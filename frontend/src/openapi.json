@@ -3400,6 +3400,11 @@
             "default": false,
             "title": "Has Errors",
             "type": "boolean"
+          },
+          "payment_due": {
+            "default": false,
+            "title": "Payment Due",
+            "type": "boolean"
           }
         },
         "required": [

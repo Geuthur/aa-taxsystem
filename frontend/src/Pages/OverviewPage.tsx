@@ -120,6 +120,12 @@ export function OverviewPage() {
                     >
                       <UserCheck size={14} />
                       {t("Account")}
+                      {owner.payment_due && (
+                        <span className="badge bg-danger ms-1 aa-menu-badge-pulse">
+                          <span aria-hidden="true">{t("Due")}</span>
+                          <span className="visually-hidden">{t("Payment due")}</span>
+                        </span>
+                      )}
                     </Link>
                     <Link
                       to={`payments/${owner.id}/`}
@@ -127,6 +133,14 @@ export function OverviewPage() {
                     >
                       <CreditCard size={14} />
                       {t("Payments")}
+                      {owner.can_manage && owner.open_invoices > 0 && (
+                        <span className="badge bg-danger ms-1 aa-menu-badge-pulse">
+                          <span aria-hidden="true">{owner.open_invoices}</span>
+                          <span className="visually-hidden">
+                            {t("{{count}} open invoices", { count: owner.open_invoices })}
+                          </span>
+                        </span>
+                      )}
                     </Link>
                     <Link
                       to={`my-payments/${owner.id}/`}

@@ -325,3 +325,9 @@ html[data-bs-theme="dark"] {
 .aa-progress-sm {
     height: 6px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .aa-menu-badge-pulse {
+        animation: none;
+    }
+}

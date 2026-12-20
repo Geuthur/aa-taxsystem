@@ -36,6 +36,7 @@ const mockOverview: OverviewSchema = {
       open_invoices: 2,
       can_manage: true,
       has_errors: false,
+      payment_due: true,
     },
     {
       id: 201,
@@ -47,6 +48,7 @@ const mockOverview: OverviewSchema = {
       open_invoices: 0,
       can_manage: true,
       has_errors: true,
+      payment_due: false,
     },
   ],
 };
@@ -121,5 +123,38 @@ describe("OverviewPage in aa-taxsystem", () => {
     // Second card (Alliance One) has has_errors: true
     expect(manageLinks[1]).toHaveClass("aa-pulse");
     expect(manageLinks[1].querySelector(".aa-pending-dot-container")).toBeInTheDocument();
+  });
+
+  it("renders a pulsing due badge on the Account button when a payment is due", async () => {
+    // Test Data
+    vi.mocked(overviewCalls.loadOverview).mockResolvedValue(mockOverview);
+
+    // Test Action
+    renderPage();
+    await screen.findByText("Alliance One");
+
+    // Expected Result - only Corp One has payment_due: true
+    const accountLinks = screen.getAllByRole("link", { name: /^account/i });
+    expect(accountLinks).toHaveLength(2);
+    expect(accountLinks[0]).toHaveAccessibleName(/payment due/i);
+    expect(accountLinks[0].querySelector(".aa-menu-badge-pulse")).toBeInTheDocument();
+    expect(accountLinks[0]).not.toHaveClass("aa-menu-badge-pulse");
+    expect(accountLinks[1].querySelector(".aa-menu-badge-pulse")).toBeNull();
+  });
+
+  it("renders the open invoice count on the Payments button for managers", async () => {
+    // Test Data
+    vi.mocked(overviewCalls.loadOverview).mockResolvedValue(mockOverview);
+
+    // Test Action
+    renderPage();
+    await screen.findByText("Alliance One");
+
+    // Expected Result - Corp One has 2 open invoices, Alliance One has none
+    const paymentLinks = screen.getAllByRole("link", { name: /^payments/i });
+    expect(paymentLinks).toHaveLength(2);
+    expect(paymentLinks[0]).toHaveAccessibleName(/2 open invoices/i);
+    expect(paymentLinks[0].querySelector(".aa-menu-badge-pulse")).toHaveTextContent("2");
+    expect(paymentLinks[1].querySelector(".aa-menu-badge-pulse")).toBeNull();
   });
 });
