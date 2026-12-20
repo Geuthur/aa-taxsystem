@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.7.0] - 2026-12-20
+
 ### Changed
 
 - Frontend: aa-geuthur-react 2.0.1, the language files are revalidated on every page load, so new translations show up without a hard reload
@@ -1292,5 +1294,6 @@ python manage.py taxsystem_migrate_payments
 [5.4.1]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.0...v5.4.1 "v5.4.1"
 [5.5.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.1...v5.5.0 "v5.5.0"
 [5.6.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.5.0...v5.6.0 "v5.6.0"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.6.0...HEAD "In Development"
+[5.7.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.6.0...v5.7.0 "v5.7.0"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
