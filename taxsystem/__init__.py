@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "5.7.0"
+__version__ = "5.8.0"
 __title__ = "Tax System"
 
 __package_name__ = "aa-taxsystem"

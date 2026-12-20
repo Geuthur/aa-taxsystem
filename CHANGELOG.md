@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.8.0] - 2026-12-20
+
 ### Fixed
 
 - Pages fit on phones: they no longer keep a minimum width of 640px
@@ -1304,5 +1306,6 @@ python manage.py taxsystem_migrate_payments
 [5.5.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.4.1...v5.5.0 "v5.5.0"
 [5.6.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.5.0...v5.6.0 "v5.6.0"
 [5.7.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.6.0...v5.7.0 "v5.7.0"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.0...HEAD "In Development"
+[5.8.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.0...v5.8.0 "v5.8.0"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.8.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
