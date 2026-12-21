@@ -3,11 +3,11 @@
 # Standard Library
 from http import HTTPStatus
 
-# Third Party
-from evesde_factory.allianceauth import UserFactory
-
 # Django
 from django.urls import resolve, reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import UserFactory
 
 # AA TaxSystem
 from taxsystem import views

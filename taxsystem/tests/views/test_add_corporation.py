@@ -2,11 +2,11 @@
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
-
 # Django
 from django.urls import reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # AA TaxSystem
 from taxsystem.models import CorporationAdminHistory, CorporationOwner

@@ -1,4 +1,3 @@
-# Django
 # AA TaxSystem
 from taxsystem.models.general import General
 from taxsystem.tests import AuthTestCase

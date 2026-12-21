@@ -339,9 +339,7 @@ def _needs_payment_notification(account) -> bool:
 
 
 @shared_task(**TASK_DEFAULTS_ONCE)
-def _send_alliance_notification(
-    owner_eve_id: int, runs: int = 0
-):  # pylint: disable=unused-argument
+def _send_alliance_notification(owner_eve_id: int, runs: int = 0):  # pylint: disable=unused-argument
     """Send a notification to an alliance."""
     accounts = AlliancePaymentAccount.objects.filter(
         owner__eve_alliance__alliance_id=owner_eve_id, status=AccountStatus.ACTIVE

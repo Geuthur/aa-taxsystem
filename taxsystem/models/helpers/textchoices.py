@@ -153,8 +153,9 @@ class PaymentSystemText(models.TextChoices):
     DEFAULT = "", ""
     ADDED = "Payment added to system", _("Payment added to system")
     AUTOMATIC = "Automated approved Payment", _("Automated approved Payment")
-    REVISER = "Payment must be approved by an reviser", _(
-        "Payment must be approved by an reviser"
+    REVISER = (
+        "Payment must be approved by an reviser",
+        _("Payment must be approved by an reviser"),
     )
 
 

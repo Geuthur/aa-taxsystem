@@ -1,14 +1,14 @@
 """Tests for the TaxSystem menu item hook."""
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory
-from evesde_factory.utils import add_character_to_user
-
 # Django
 from django.utils import timezone
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA TaxSystem
 from taxsystem.auth_hooks import TaxSystemMenuItem

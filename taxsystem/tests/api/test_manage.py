@@ -339,9 +339,7 @@ class TestManageApiEndpoints(AuthTestCase):
 
         # Expected Result
         tax_account = CorporationPaymentAccount.objects.get(pk=self.tax_account.pk)
-        result = "{account} switched to {status}".format(
-            account=tax_account.name, status=tax_account.status
-        )
+        result = f"{tax_account.name} switched to {tax_account.status}"
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)
 
@@ -405,9 +403,7 @@ class TestManageApiEndpoints(AuthTestCase):
 
         # Expected Result
         owner = CorporationOwner.objects.get(pk=self.audit.pk)
-        result = "Tax Amount from {owner} changed to {value}".format(
-            owner=owner, value=owner.tax_amount
-        )
+        result = f"Tax Amount from {owner} changed to {owner.tax_amount}"
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)
 
@@ -452,9 +448,7 @@ class TestManageApiEndpoints(AuthTestCase):
 
         # Expected Result
         owner = CorporationOwner.objects.get(pk=self.audit.pk)
-        result = "Tax Period from {owner} changed to {value}".format(
-            owner=owner, value=owner.tax_period
-        )
+        result = f"Tax Period from {owner} changed to {owner.tax_period}"
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)
 

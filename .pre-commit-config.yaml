@@ -45,10 +45,6 @@ repos:
     rev: v6.0.0
     hooks:
       # Identify invalid files
-      - id: check-ast
-        name: check-ast (Python)
-        description: Check for syntax errors in Python files.
-
       - id: check-yaml
         name: check-yaml (YAML)
         description: Check for syntax errors in YAML files.
@@ -85,10 +81,6 @@ repos:
         name: Check for docstring in first line
         description: Check that the first line of a file is a docstring.
 
-      - id: debug-statements
-        name: Check for debug statements
-        description: Check for print statements and pdb imports.
-
       - id: requirements-txt-fixer
         name: Fix requirements.txt
         description: Fix the formatting of requirements.txt files.
@@ -96,10 +88,6 @@ repos:
       - id: fix-byte-order-marker
         name: Fix byte order marker
         description: Fix the byte order marker in Python files.
-
-      - id: check-builtin-literals
-        name: Check for built-in literals
-        description: Check for built-in literals in Python code.
 
       # General quality checks
       - id: mixed-line-ending
@@ -149,33 +137,6 @@ repos:
           - stylelint@18.1.0  # https://github.com/stylelint/stylelint/releases/latest
           - stylelint-config-standard@41.1.0  # https://github.com/stylelint/stylelint-config-standard/releases/latest
 
-  - repo: https://github.com/pre-commit/pygrep-hooks
-    rev: v1.10.0
-    hooks:
-      - id: python-check-blanket-noqa  # Enforce that noqa annotations always occur with specific codes. Sample annotations: # noqa: F401, # noqa: F401,W203
-        name: Check for blanket noqa
-        description: Check for blanket noqa annotations.
-
-      - id: python-check-blanket-type-ignore  # Enforce that # type: ignore annotations always occur with specific codes. Sample annotations: # type: ignore[attr-defined], # type: ignore[attr-def...
-        name: Check for blanket type ignore
-        description: Check for blanket type ignore annotations.
-
-      - id: python-check-mock-methods  # Prevent common mistakes of assert mck.not_called(), assert mck.called_once_with(...) and mck.assert_called
-        name: Check for mock methods
-        description: Check for common mistakes of mock methods.
-
-      - id: python-no-eval  # A quick check for the eval() built-in function
-        name: Check for eval
-        description: Check for the eval() built-in function.
-
-      - id: python-no-log-warn  #  A quick check for the deprecated .warn() method of python loggers
-        name: Check for log warn
-        description: Check for the deprecated .warn() method of python loggers.
-
-      - id: python-use-type-annotations  # Enforce that python3.6+ type annotations are used instead of type comments
-        name: Use type annotations
-        description: Enforce that python3.6+ type annotations are used instead of type comments.
-
   - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
     rev: 3.11.1
     hooks:
@@ -192,51 +153,18 @@ repos:
         args:
           - --target-version=4.2  # Minimum supported Django version for AA. Update as needed.
 
-  - repo: https://github.com/asottile/pyupgrade
-    rev: v3.22.0
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
     hooks:
-      - id: pyupgrade
-        name: PyUpgrade
-        description: Upgrade syntax to newer versions of Python.
+      - id: ruff-check
+        name: Ruff check
+        description: Lint Python code (replaces flake8, isort, pyupgrade, yesqa and pygrep-hooks).
         args:
-          - --py312-plus  # Minimum required Python version for AA. Update as needed.
+          - --fix
 
-  - repo: https://github.com/pycqa/flake8
-    rev: 7.5.0
-    hooks:
-      - id: flake8
-        name: Flake8
-        description: Check for style and complexity issues in Python code.
-
-  - repo: https://github.com/asottile/yesqa
-    rev: v1.5.0
-    hooks:
-      - id: yesqa
-        name: YesQA
-        description: Check for extraneous `# noqa` comments.
-
-  - repo: https://github.com/PyCQA/isort
-    rev: 10.0.0b3
-    hooks:
-      - id: isort
-        name: Isort
-        description: Sort imports.
-
-  - repo: https://github.com/Pierre-Sassoulas/black-disable-checker/
-    rev: v1.1.3
-    hooks:
-      - id: black-disable-checker
-        name: Black disable checker
-        description: Check for black disable comments.
-
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.12.0
-    hooks:
-      - id: black
-        name: Black
-        description: Format Python code.
-        args:
-          - --target-version=py312  # Minimum required Python version for AA. Update as needed.
+      - id: ruff-format
+        name: Ruff format
+        description: Format Python code (replaces black).
 
   - repo: https://github.com/asottile/blacken-docs
     rev: 1.21.0
@@ -294,6 +222,7 @@ repos:
         description: Check for errors and code smells in Python code.
         args:
           - --py-version=3.12  # Minimum required Python version for AA. Update as needed.
+          - --jobs=0  # Use all CPU cores
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.40.0

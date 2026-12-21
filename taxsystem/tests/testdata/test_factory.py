@@ -1,6 +1,6 @@
 """Test to ensure that the factories are working correctly."""
 
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCorporationInfoFactory
 
 # AA TaxSystem

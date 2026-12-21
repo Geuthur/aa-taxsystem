@@ -59,7 +59,7 @@ def process_payment_deadlines(manager, owner):
     period = timezone.timedelta(days=owner.tax_period)
     tax_free_user_ids = get_tax_free_user_ids(owner)
 
-    accounts: list["CorporationAccount | AllianceAccount"] = list(
+    accounts: list[CorporationAccount | AllianceAccount] = list(
         manager.filter(
             owner=owner,
             status__in=[

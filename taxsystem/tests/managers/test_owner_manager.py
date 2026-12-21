@@ -1,8 +1,8 @@
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory
-
 # Alliance Auth
 from allianceauth.eveonline.models import EveAllianceInfo, EveCorporationInfo
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
 
 # AA TaxSystem
 from taxsystem.tests import AuthTestCase
