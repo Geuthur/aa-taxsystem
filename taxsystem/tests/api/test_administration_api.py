@@ -6,6 +6,8 @@ from unittest.mock import patch
 # Third Party
 from celery import states
 from celery.result import EagerResult
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCorporationInfoFactory
 
 # AA TaxSystem

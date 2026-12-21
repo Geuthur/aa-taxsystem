@@ -4,8 +4,6 @@ from unittest.mock import patch
 
 # Third Party
 import pook
-from evesde_factory.allianceauth import EveCharacterFactory
-from evesde_factory.utils import add_character_to_user
 
 # Django
 from django.db import IntegrityError, connection
@@ -14,6 +12,10 @@ from django.utils import timezone
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import AuthGroup, Group
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA TaxSystem
 from taxsystem.models.corporation import (

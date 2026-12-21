@@ -395,9 +395,7 @@ class TestPaymentsApiEndpoints(AuthTestCase):
         )
 
         # Expected Result
-        result = "Payment ID: {pid} - Amount: {amount} - Name: {name} approved".format(
-            pid=payment.pk, amount=intcomma(payment.amount), name=payment.name
-        )
+        result = f"Payment ID: {payment.pk} - Amount: {intcomma(payment.amount)} - Name: {payment.name} approved"
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)
 
@@ -471,11 +469,7 @@ class TestPaymentsApiEndpoints(AuthTestCase):
         )
 
         # Expected Result
-        result = "Payment ID: {pid} - Amount: {amount} - Name: {name} undone".format(
-            pid=reject_payment.pk,
-            amount=intcomma(reject_payment.amount),
-            name=reject_payment.name,
-        )
+        result = f"Payment ID: {reject_payment.pk} - Amount: {intcomma(reject_payment.amount)} - Name: {reject_payment.name} undone"
         account = CorporationPaymentAccount.objects.get(pk=tax_account.pk)
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)
@@ -509,11 +503,7 @@ class TestPaymentsApiEndpoints(AuthTestCase):
         )
 
         # Expected Result
-        result = "Payment ID: {pid} - Amount: {amount} - Name: {name} undone".format(
-            pid=approved_payment.pk,
-            amount=intcomma(approved_payment.amount),
-            name=approved_payment.name,
-        )
+        result = f"Payment ID: {approved_payment.pk} - Amount: {intcomma(approved_payment.amount)} - Name: {approved_payment.name} undone"
         account = CorporationPaymentAccount.objects.get(pk=tax_account.pk)
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertEqual(response.json().get("message"), result)

@@ -1,14 +1,14 @@
 # Standard Library
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
-from evesde_factory.utils import add_character_to_user
-
 # Django
 from django.db import IntegrityError, connection
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA TaxSystem
 from taxsystem.models.alliance import (

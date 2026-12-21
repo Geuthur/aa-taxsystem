@@ -1,4 +1,4 @@
-# flake8: noqa
+# ruff: noqa: F403
 from .alliance import *
 from .corporation import *
 from .general import *

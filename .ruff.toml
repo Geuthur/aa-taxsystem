@@ -1,0 +1,48 @@
+# Ruff configuration: https://docs.astral.sh/ruff/settings/
+target-version = "py312"  # Minimum required Python version for AA. Update as needed.
+line-length = 88
+extend-exclude = ["*migrations*", ".devcontainer", "testauth"]
+
+[lint]
+select = [
+    "C408",    # check-builtin-literals
+    "E",       # pycodestyle errors (flake8)
+    "F",       # pyflakes (flake8)
+    "G010",    # python-no-log-warn
+    "I",       # isort
+    "PGH003",  # python-check-blanket-type-ignore
+    "PGH004",  # python-check-blanket-noqa
+    "PGH005",  # python-check-mock-methods
+    "RUF100",  # yesqa
+    "S307",    # python-no-eval
+    "T100",    # debug-statements
+    "UP",      # pyupgrade
+    "W",       # pycodestyle warnings (flake8)
+]
+ignore = ["E203", "E501", "F401"]
+
+[lint.isort]
+known-first-party = ["taxsystem"]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "django",
+    "allianceauth",
+    "allianceauthexternals",
+    "first-party",
+    "local-folder",
+]
+
+[lint.isort.sections]
+django = ["django"]
+allianceauth = ["allianceauth", "esi"]
+allianceauthexternals = ["eve_sde", "evesde_factory"]
+
+[lint.isort.import-heading]
+standard-library = "Standard Library"
+third-party = "Third Party"
+django = "Django"
+allianceauth = "Alliance Auth"
+allianceauthexternals = "Alliance Auth (External Libs)"
+first-party = "AA TaxSystem"

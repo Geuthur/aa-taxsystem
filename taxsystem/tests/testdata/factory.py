@@ -4,13 +4,6 @@ from typing import Generic, TypeVar
 # Third Party
 import factory
 import factory.fuzzy
-from evesde_factory.allianceauth import (
-    EveAllianceInfoFactory,
-    EveCharacterFactory,
-    EveCorporationInfoFactory,
-    UserFactory,
-)
-from evesde_factory.utils import add_character_to_user
 
 # Django
 from django.db.models import Max
@@ -22,6 +15,15 @@ from allianceauth.eveonline.models import (
     EveCharacter,
     EveCorporationInfo,
 )
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import (
+    EveAllianceInfoFactory,
+    EveCharacterFactory,
+    EveCorporationInfoFactory,
+    UserFactory,
+)
+from evesde_factory.utils import add_character_to_user
 
 # AA TaxSystem
 from taxsystem.models import (
@@ -59,7 +61,7 @@ from taxsystem.models.helpers.update_manager import (
 T = TypeVar("T")
 
 
-class BaseMetaFactory(Generic[T], factory.base.FactoryMetaClass):
+class BaseMetaFactory(Generic[T], factory.base.FactoryMetaClass):  # noqa: UP046  # used as metaclass=BaseMetaFactory[Model]
     def __call__(cls, *args, **kwargs) -> T:
         return super().__call__(*args, **kwargs)
 

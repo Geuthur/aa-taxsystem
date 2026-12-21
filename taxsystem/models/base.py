@@ -388,7 +388,8 @@ class FilterSetBaseModel(models.Model):
         return self.name
 
     def filter(
-        self, payments: models.QuerySet  # pylint: disable=unused-argument
+        self,
+        payments: models.QuerySet,  # pylint: disable=unused-argument
     ) -> models.QuerySet:
         raise NotImplementedError("Create filter method")
 

@@ -1,12 +1,12 @@
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory
-
 # Django
 from django.utils import timezone
 
 # Alliance Auth
 from allianceauth.eveonline.models import EveCorporationInfo
 from allianceauth.tests.auth_utils import AuthUtils
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
 
 # AA TaxSystem
 from taxsystem.models.alliance import AlliancePayments

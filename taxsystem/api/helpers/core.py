@@ -1,5 +1,5 @@
 # Standard Library
-from typing import Protocol, TypeVar
+from typing import Protocol
 
 # Django
 from django.core.exceptions import ObjectDoesNotExist
@@ -12,10 +12,8 @@ from allianceauth.authentication.models import User
 from taxsystem.models.alliance import AllianceOwner
 from taxsystem.models.corporation import CorporationOwner
 
-T = TypeVar("T", bound=models.Model)
 
-
-class AccessManager(Protocol[T]):
+class AccessManager[T: models.Model](Protocol):
     """A manager with `visible_to` and `manage_to` (e.g. the owner managers)."""
 
     def get(self, **lookup) -> T:
@@ -28,7 +26,7 @@ class AccessManager(Protocol[T]):
         """Objects the user may manage."""
 
 
-def get_object_with_access(
+def get_object_with_access[T: models.Model](
     request, manager: AccessManager[T], manage: bool = False, **lookup
 ) -> tuple[bool, T | None]:
     """
