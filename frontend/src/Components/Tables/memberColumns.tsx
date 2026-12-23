@@ -38,7 +38,7 @@ export function getMemberColumns({
               alt={row.original.character?.character_name}
               size="sm"
             />
-            <span className="fw-semibold">{row.original.character?.character_name}</span>
+            <span className="fw-semibold text-nowrap">{row.original.character?.character_name}</span>
             {alts.length > 0 &&
               renderTooltip(
                 t("Show {{count}} alt character(s)", {
@@ -47,7 +47,7 @@ export function getMemberColumns({
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="aa-compact d-inline-flex align-items-center gap-1 py-0 px-2"
+                  className="aa-compact d-inline-flex align-items-center gap-1 py-0 px-2 flex-shrink-0 text-nowrap"
                   onClick={(e) => {
                     e.stopPropagation();
                     onOpenAlts(row.original);
@@ -67,7 +67,7 @@ export function getMemberColumns({
                 <Button
                   variant="warning"
                   size="sm"
-                  className="aa-pulse"
+                  className="aa-pulse flex-shrink-0 text-nowrap"
                   onClick={(e) => {
                     e.stopPropagation();
                     onHistory(row.original);

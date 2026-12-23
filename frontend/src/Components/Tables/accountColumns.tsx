@@ -45,7 +45,7 @@ export function getAccountColumns({
               alt={row.original.account?.character_name}
               size="sm"
             />
-            <span className="fw-semibold">{row.original.account?.character_name}</span>
+            <span className="fw-semibold text-nowrap">{row.original.account?.character_name}</span>
             {openInvoices > 0 &&
               renderTooltip(
                 t("{{count}} pending payment(s) to review/approve", {
@@ -54,7 +54,7 @@ export function getAccountColumns({
                 <Button
                   variant="warning"
                   size="sm"
-                  className="aa-pulse"
+                  className="aa-pulse flex-shrink-0 text-nowrap"
                   onClick={(e) => {
                     e.stopPropagation();
                     onHistory(row.original);
