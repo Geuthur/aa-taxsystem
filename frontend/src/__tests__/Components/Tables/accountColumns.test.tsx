@@ -52,7 +52,28 @@ const renderStatusCell = (account: AccountRow) => {
   return render(<>{cell({ getValue: () => account.status, row: { original: account } })}</>);
 };
 
+const renderCharacterCell = (account: AccountRow) => {
+  const columns = getAccountColumns({
+    t: mockT,
+    onHistory: vi.fn(),
+    onAddPayment: vi.fn(),
+    onSwitchStatus: vi.fn(),
+  });
+  const column = columns.find((c) => c.id === "character");
+  const cell = column?.cell as (ctx: unknown) => React.ReactNode;
+  return render(<>{cell({ row: { original: account } })}</>);
+};
+
 describe("accountColumns", () => {
+  it("should keep the character name and the pending badge on one line", () => {
+    // Test Action
+    renderCharacterCell(makeAccount({ open_invoices: 1 }));
+
+    // Expected Result
+    expect(screen.getByText("John Doe")).toHaveClass("text-nowrap");
+    expect(screen.getByRole("button", { name: /1 Pending/ })).toHaveClass("text-nowrap", "flex-shrink-0");
+  });
+
   it("should color the status badge from is_active, not from the translated label", () => {
     // Test Action
     renderStatusCell(makeAccount({ status: "Inactive", is_active: false }));
