@@ -13,6 +13,11 @@ on:
   pull_request:
     branches:
       - '**'
+  # The full test matrix runs weekly, by hand and in release pull requests (branch release/*).
+  # Every other run tests only the required combinations and the newest Python version.
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
 
 jobs:
   # Run pre-commit Checks
@@ -86,19 +91,22 @@ jobs:
     strategy:
       # Set Python versions to test against
       matrix:
-        python-version:
-        # https://endoflife.date/python
-          - '3.12' # [LTS] Maintained until: October 2028
-          - '3.13' # [LTS] Maintained until: October 2029
-          - '3.14' # [LTS] Maintained until: October 2030
-        # MySQL versions to test against
-        database:
-          # https://endoflife.date/mysql
-          - mysql:8.4     # [LTS] Maintained until: April 2032
-          - mysql:9.7     # [LTS] https://endoflife.date/mysql
-          # https://endoflife.date/mariadb and https://mariadb.com/kb/en/mariadb-server-release-dates/
-          - mariadb:10.11 # [LTS] Maintained until: February 2028
-          - mariadb:11.4 # [LTS] Maintained until: May 2029
+        # Python: https://endoflife.date/python
+        #   3.12 [LTS] Maintained until: October 2028
+        #   3.13 [LTS] Maintained until: October 2029
+        #   3.14 [LTS] Maintained until: October 2030
+        python-version: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')) && '["3.12", "3.13", "3.14"]' || '["3.12"]') }}
+        # MySQL: https://endoflife.date/mysql
+        #   mysql:8.4     [LTS] Maintained until: April 2032
+        #   mysql:9.7     [LTS]
+        # MariaDB: https://endoflife.date/mariadb and https://mariadb.com/kb/en/mariadb-server-release-dates/
+        #   mariadb:10.11 [LTS] Maintained until: February 2028
+        #   mariadb:11.4  [LTS] Maintained until: May 2029
+        database: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')) && '["mysql:8.4", "mysql:9.7", "mariadb:10.11", "mariadb:11.4"]' || '["mysql:8.4", "mysql:9.7", "mariadb:10.11"]') }}
+        # Newest versions, already part of the full matrix
+        include:
+          - python-version: '3.14'
+            database: mariadb:11.4
 
     # continue-on-error: ${{ matrix.python-version == '3.13' }}
 
@@ -172,6 +180,8 @@ jobs:
   # Non-blocking: not part of the "Pass All Checks" ruleset
   test-development:
     needs: [pre-commit, frontend]
+    # Only in the full run (weekly, by hand, release pull requests)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     name: AA Development (Python ${{ matrix.python-version }} with ${{ matrix.database }})
     runs-on: ubuntu-latest
 
@@ -235,6 +245,8 @@ jobs:
   # Non-blocking: not part of the "Pass All Checks" ruleset
   test-migration:
     needs: [pre-commit, frontend]
+    # Only in the full run (weekly, by hand, release pull requests)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     name: AA Migration (AA 5 to AA 6 with ${{ matrix.database }})
     runs-on: ubuntu-latest
 
