@@ -1,4 +1,6 @@
-const typescriptTransform = require("i18next-scanner-typescript");
+const fs = require("node:fs");
+
+const { transformWithOxc } = require("vite");
 
 module.exports = {
   input: [
@@ -38,17 +40,17 @@ module.exports = {
       suffix: "}}",
     },
   },
-  transform: typescriptTransform(
-    {
-      extensions: [".ts", ".tsx"],
-      tsOptions: {
-        target: "es5",
-        module: "esnext",
-      },
-    },
-    function transform(outputText, file, enc, done) {
-      this.parser.parseFuncFromString(outputText);
+  // The scanner only parses JavaScript, so Vite strips the types and JSX first.
+  transform: function (file, enc, done) {
+    if (!/\.tsx?$/.test(file.path) || file.path.endsWith(".d.ts")) {
       done();
+      return;
     }
-  ),
+    transformWithOxc(fs.readFileSync(file.path, enc), file.path, { sourcemap: false })
+      .then(({ code }) => {
+        this.parser.parseFuncFromString(code);
+        done();
+      })
+      .catch(done);
+  },
 };
