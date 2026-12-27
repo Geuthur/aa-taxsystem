@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Taxsystem\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-taxsystem/\n"
-"POT-Creation-Date: 2026-12-20 17:41+0100\n"
+"POT-Creation-Date: 2026-12-27 19:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -503,7 +503,7 @@ msgstr ""
 msgid "Owner that the action was performed on"
 msgstr ""
 
-#: taxsystem/models/alliance.py:410 taxsystem/models/base.py:459
+#: taxsystem/models/alliance.py:410 taxsystem/models/base.py:460
 #: taxsystem/models/corporation.py:555
 msgid "Type"
 msgstr ""
@@ -512,12 +512,12 @@ msgstr ""
 msgid "Type of the action"
 msgstr ""
 
-#: taxsystem/models/alliance.py:418 taxsystem/models/base.py:421
+#: taxsystem/models/alliance.py:418 taxsystem/models/base.py:422
 #: taxsystem/models/corporation.py:564
 msgid "Action"
 msgstr ""
 
-#: taxsystem/models/alliance.py:419 taxsystem/models/base.py:422
+#: taxsystem/models/alliance.py:419 taxsystem/models/base.py:423
 #: taxsystem/models/corporation.py:565
 msgid "Action performed"
 msgstr ""
@@ -566,55 +566,55 @@ msgstr ""
 msgid "Deposit Pool in ISK. Max 16 Digits"
 msgstr ""
 
-#: taxsystem/models/base.py:353 taxsystem/models/base.py:467
+#: taxsystem/models/base.py:353 taxsystem/models/base.py:468
 msgid "Reason"
 msgstr ""
 
-#: taxsystem/models/base.py:354 taxsystem/models/base.py:474
+#: taxsystem/models/base.py:354 taxsystem/models/base.py:475
 msgid "Amount"
 msgstr ""
 
-#: taxsystem/models/base.py:407 taxsystem/models/base.py:496
+#: taxsystem/models/base.py:408 taxsystem/models/base.py:497
 msgid "User"
 msgstr ""
 
-#: taxsystem/models/base.py:408
+#: taxsystem/models/base.py:409
 msgid "User that performed the action"
 msgstr ""
 
-#: taxsystem/models/base.py:413 taxsystem/models/base.py:453
+#: taxsystem/models/base.py:414 taxsystem/models/base.py:454
 msgid "Date"
 msgstr ""
 
-#: taxsystem/models/base.py:414
+#: taxsystem/models/base.py:415
 msgid "Date of the action"
 msgstr ""
 
-#: taxsystem/models/base.py:428 taxsystem/models/base.py:503
+#: taxsystem/models/base.py:429 taxsystem/models/base.py:504
 msgid "Comment"
 msgstr ""
 
-#: taxsystem/models/base.py:429
+#: taxsystem/models/base.py:430
 msgid "Comment of the action"
 msgstr ""
 
-#: taxsystem/models/base.py:468
+#: taxsystem/models/base.py:469
 msgid "Reason why a due tax was not deducted"
 msgstr ""
 
-#: taxsystem/models/base.py:475
+#: taxsystem/models/base.py:476
 msgid "Amount in ISK (always positive, the type defines the direction)"
 msgstr ""
 
-#: taxsystem/models/base.py:481
+#: taxsystem/models/base.py:482
 msgid "Balance before"
 msgstr ""
 
-#: taxsystem/models/base.py:487
+#: taxsystem/models/base.py:488
 msgid "Balance after"
 msgstr ""
 
-#: taxsystem/models/base.py:497
+#: taxsystem/models/base.py:498
 msgid "User that performed the action, empty for the system"
 msgstr ""
 
@@ -792,27 +792,27 @@ msgstr ""
 msgid "Automated approved Payment"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:157
+#: taxsystem/models/helpers/textchoices.py:158
 msgid "Payment must be approved by an reviser"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:163
+#: taxsystem/models/helpers/textchoices.py:164
 msgid "Added"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:164
+#: taxsystem/models/helpers/textchoices.py:165
 msgid "Changed"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:165
+#: taxsystem/models/helpers/textchoices.py:166
 msgid "Deleted"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:169
+#: taxsystem/models/helpers/textchoices.py:170
 msgid "Exact Match"
 msgstr ""
 
-#: taxsystem/models/helpers/textchoices.py:170
+#: taxsystem/models/helpers/textchoices.py:171
 msgid "Contains"
 msgstr ""
 
