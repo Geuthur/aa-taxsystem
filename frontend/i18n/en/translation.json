@@ -432,8 +432,9 @@
   "Tax collected": "Tax collected",
   "One value per calendar month. The current month is still running.": "One value per calendar month. The current month is still running.",
   "Total of the period. The percentage is the share of all income, expenses are red.": "Total of the period. The percentage is the share of all income, expenses are red.",
-  "Deposits as they are now, independent of the selected period.": "Deposits as they are now, independent of the selected period.",
   "Balance as of the last wallet update. Net = income minus expenses in the period.": "Balance as of the last wallet update. Net = income minus expenses in the period.",
   "{{count}} account(s) with a negative deposit_one": "{{count}} account(s) with a negative deposit",
-  "{{count}} account(s) with a negative deposit_other": "{{count}} account(s) with a negative deposit"
+  "{{count}} account(s) with a negative deposit_other": "{{count}} account(s) with a negative deposit",
+  "Tax collected = approved payments. Due = taxes charged in the month. Outstanding = sum of all active accounts with a negative deposit.": "Tax collected = approved payments. Due = taxes charged in the month. Outstanding = sum of all active accounts with a negative deposit.",
+  "Deposits as they are now. In arrears = negative deposit, or less than one tax payment and none made within the last tax period.": "Deposits as they are now. In arrears = negative deposit, or less than one tax payment and none made within the last tax period."
 }

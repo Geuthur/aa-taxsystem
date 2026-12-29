@@ -217,11 +217,16 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
           </div>
         </Card.Header>
         <Card.Body className="p-3">
-          {report.wallet_visible && (
-            <div className="text-muted small mb-3">
-              {t("Net result = income minus expenses of all wallet divisions. Transfers between the own divisions are not counted.")}
+          <div className="text-muted small mb-3">
+            {report.wallet_visible && (
+              <div>
+                {t("Net result = income minus expenses of all wallet divisions. Transfers between the own divisions are not counted.")}
+              </div>
+            )}
+            <div>
+              {t("Tax collected = approved payments. Due = taxes charged in the month. Outstanding = sum of all active accounts with a negative deposit.")}
             </div>
-          )}
+          </div>
           <Row className="g-3">
             {report.wallet_visible && (
               <>
@@ -332,7 +337,7 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
           <Card className="bg-dark border-secondary h-100 p-3">
             <SectionHeader
                 title={t("Tax accounts")}
-                description={t("Deposits as they are now, independent of the selected period.")}
+                description={t("Deposits as they are now. In arrears = negative deposit, or less than one tax payment and none made within the last tax period.")}
                 badge={<ScopeBadge />}
               />
             <Table responsive variant="dark" size="sm" className="mb-0 align-middle">
