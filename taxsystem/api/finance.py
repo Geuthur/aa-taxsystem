@@ -63,7 +63,7 @@ class FinanceApiEndpoints:
                 .exists()
             )
             divisions = (
-                finance.get_finance_divisions(owner, month_starts[-1])
+                finance.get_finance_divisions(owner, month_starts[0])
                 if wallet_visible
                 else []
             )

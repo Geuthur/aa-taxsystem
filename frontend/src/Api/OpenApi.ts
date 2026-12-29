@@ -1790,7 +1790,7 @@ export interface components {
         };
         /**
          * FinanceDivisionSchema
-         * @description Balance of a wallet division and its result in the current month.
+         * @description Current balance of a wallet division and its result in the report period.
          */
         FinanceDivisionSchema: {
             /** Name */
