@@ -260,13 +260,13 @@ def get_finance_categories(
 
 
 def get_finance_divisions(
-    owner: CorporationOwner | AllianceOwner, month_start: datetime
+    owner: CorporationOwner | AllianceOwner, since: datetime
 ) -> list[FinanceDivisionSchema]:
-    """Balance of each wallet division and its result since the month start."""
+    """Current balance of each wallet division and its result since a date."""
     corporation = get_wallet_corporation(owner)
     net = {
         row["division"]: float(row["net"] or 0)
-        for row in get_wallet_journal(corporation, month_start)
+        for row in get_wallet_journal(corporation, since)
         .values("division")
         .annotate(net=Sum("amount"))
     }

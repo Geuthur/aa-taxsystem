@@ -184,10 +184,21 @@ class TestFinanceReportEndpoint(AuthTestCase):
         self.assertEqual(
             data["divisions"],
             [
-                {"name": "Main", "balance": 5000, "net": 900},
-                {"name": "2. Division", "balance": 2000, "net": 0},
+                {"name": "Main", "balance": 5000, "net": 2200},
+                {"name": "2. Division", "balance": 2000, "net": -300},
             ],
         )
+        self.assertEqual(
+            sum(division["net"] for division in data["divisions"]),
+            sum(month["net"] for month in data["months"]),
+        )
+
+    def test_get_finance_report_should_limit_division_net_to_period(self):
+        self.client.force_login(self.manager)
+
+        data = self.client.get(self._url(self.owner.eve_id), {"months": 1}).json()
+
+        self.assertEqual([d["net"] for d in data["divisions"]], [900, 0])
 
     def test_get_finance_report_should_group_tax_accounts(self):
         self.client.force_login(self.manager)

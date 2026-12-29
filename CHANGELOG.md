@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Finance report: the selected period applies to all income, expense, tax and division figures, every figure shows whether it covers the period or the current state
+
 ## [5.7.2] - 2026-12-27
 
 ### Fixed

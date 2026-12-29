@@ -1,7 +1,8 @@
 // Third Party
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { formatCompactNumber } from "aa-geuthur-react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // AA TaxSystem
@@ -57,7 +58,7 @@ describe("FinanceTab", () => {
     vi.clearAllMocks();
   });
 
-  it("should show the figures of the current month and the due tax", async () => {
+  it("should show the due tax and the outstanding accounts", async () => {
     // Test Data
     vi.mocked(financeCalls.loadFinanceReport).mockResolvedValue(report);
 
@@ -66,9 +67,9 @@ describe("FinanceTab", () => {
 
     // Expected Result
     expect(await screen.findByText("Finance Report")).toBeInTheDocument();
-    expect(screen.getByText(/^Due: /)).toBeInTheDocument();
+    expect(screen.getByText(/Due in /)).toBeInTheDocument();
     expect(screen.getAllByText(/^-200/).length).toBeGreaterThan(0);
-    expect(screen.getByText("2 account(s) in arrears")).toBeInTheDocument();
+    expect(screen.getByText("2 account(s) with a negative deposit")).toBeInTheDocument();
     expect(screen.getByTestId("chart")).toBeInTheDocument();
     expect(financeCalls.loadFinanceReport).toHaveBeenCalledWith(98000001, 12);
   });
@@ -100,6 +101,35 @@ describe("FinanceTab", () => {
 
     // Expected Result
     expect(financeCalls.loadFinanceReport).toHaveBeenLastCalledWith(98000001, 6);
+  });
+
+  it("should total the figures over the period and name the share of the current month", async () => {
+    // Test Data
+    vi.mocked(financeCalls.loadFinanceReport).mockResolvedValue(report);
+
+    // Test Action
+    renderComponent();
+
+    // Expected Result
+    const net = (await screen.findByText("Net result")).parentElement as HTMLElement;
+    expect(within(net).getByText("Nov 26 – Dec 26")).toBeInTheDocument();
+    expect(within(net).getByRole("heading")).toHaveTextContent(formatCompactNumber(1600, "ISK"));
+    expect(within(net).getByText(`of which Dec 26: ${formatCompactNumber(900, "ISK")}`)).toBeInTheDocument();
+    const outstanding = screen.getByText("Outstanding").parentElement as HTMLElement;
+    expect(within(outstanding).getByText("Current state")).toBeInTheDocument();
+  });
+
+  it("should not repeat the current month when it is the whole period", async () => {
+    // Test Data
+    vi.mocked(financeCalls.loadFinanceReport).mockResolvedValue({ ...report, months: report.months.slice(-1) });
+
+    // Test Action
+    renderComponent();
+
+    // Expected Result
+    const net = (await screen.findByText("Net result")).parentElement as HTMLElement;
+    expect(within(net).getByText("Dec 26")).toBeInTheDocument();
+    expect(screen.queryByText(/^of which/)).not.toBeInTheDocument();
   });
 
   it("should show only the tax figures when the wallet is not visible", async () => {

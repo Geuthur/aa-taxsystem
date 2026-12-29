@@ -433,7 +433,7 @@ class FinanceCategorySchema(Schema):
 
 
 class FinanceDivisionSchema(Schema):
-    """Balance of a wallet division and its result in the current month."""
+    """Current balance of a wallet division and its result in the report period."""
 
     name: str
     balance: float

@@ -1,12 +1,12 @@
 // React
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 // Third Party
 import { formatCompactNumber, formatIsk } from "aa-geuthur-react";
 import type { ApexOptions } from "apexcharts";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, CalendarRange, Clock } from "lucide-react";
 import Chart from "react-apexcharts";
-import { Alert, Card, Col, Form, ProgressBar, Row, Spinner, Table } from "react-bootstrap";
+import { Alert, Badge, Card, Col, Form, ProgressBar, Row, Spinner, Table } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 // AA TaxSystem
@@ -18,7 +18,7 @@ interface FinanceTabProps {
   ownerId: number;
 }
 
-const PERIODS = [3, 6, 12, 24] as const;
+const PERIODS = [1, 3, 6, 12, 24] as const;
 
 const COLORS = { income: "#3d8bfd", expenses: "#e8833a", net: "#75d39c" };
 
@@ -37,25 +37,59 @@ function formatAmount(value: number, withUnit = true): string {
   return value < 0 ? `-${formatCompactNumber(-value, unit)}` : formatCompactNumber(value, unit);
 }
 
-/** Change from the previous to the current value in percent, or null without a base. */
-function changePercent(current: number, previous: number): number | null {
-  if (!previous) return null;
-  return Math.round(((current - previous) / Math.abs(previous)) * 100);
+interface ScopeBadgeProps {
+  /** Period the figures cover; without it they show the current state. */
+  period?: string;
+}
+
+/** Marks whether figures cover the selected period or show the current state. */
+function ScopeBadge({ period }: ScopeBadgeProps) {
+  const { t } = useTranslation();
+  const Icon = period ? CalendarRange : Clock;
+  return (
+    <Badge bg={period ? "primary" : "secondary"} className="fw-normal text-wrap d-inline-flex align-items-center gap-1">
+      <Icon size={12} className="flex-shrink-0" aria-hidden />
+      {period ?? t("Current state")}
+    </Badge>
+  );
+}
+
+interface SectionHeaderProps {
+  title: string;
+  description: string;
+  badge?: ReactNode;
+}
+
+function SectionHeader({ title, description, badge }: SectionHeaderProps) {
+  return (
+    <div className="mb-3">
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h6 className="mb-0">{title}</h6>
+        {badge}
+      </div>
+      <div className="text-muted small mt-1">{description}</div>
+    </div>
+  );
 }
 
 interface KpiProps {
   label: string;
   value: string;
   valueClass?: string;
-  hint?: string;
+  /** Small lines below the value, empty ones are skipped. */
+  hints?: (string | undefined)[];
+  period?: string;
 }
 
-function Kpi({ label, value, valueClass = "text-light", hint }: KpiProps) {
+function Kpi({ label, value, valueClass = "text-light", hints = [], period }: KpiProps) {
   return (
     <div className="p-2 h-100 rounded bg-black bg-opacity-25 border border-secondary text-center">
-      <div className="text-muted small mb-1">{label}</div>
-      <h4 className={`fw-bold mb-0 ${valueClass}`}>{value}</h4>
-      {hint && <div className="text-muted small mt-1">{hint}</div>}
+      <div className="text-light small mb-1">{label}</div>
+      <ScopeBadge period={period} />
+      <h4 className={`fw-bold mb-0 mt-1 ${valueClass}`}>{value}</h4>
+      {hints.filter(Boolean).map((hint) => (
+        <div key={hint} className="text-muted small mt-1">{hint}</div>
+      ))}
     </div>
   );
 }
@@ -129,17 +163,29 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
   }
 
   const current = report.months[report.months.length - 1];
-  const previous = report.months.length > 1 ? report.months[report.months.length - 2] : undefined;
-  const incomeChange = previous ? changePercent(current.income, previous.income) : null;
-  const expensesChange = previous ? changePercent(current.expenses, previous.expenses) : null;
-  const periodNet = report.months.reduce((sum, m) => sum + m.net, 0);
+  const periodTotal = (field: "income" | "expenses" | "net" | "tax_collected") =>
+    report.months.reduce((sum, month) => sum + month[field], 0);
+  const periodNet = periodTotal("net");
   const divisionsNet = report.divisions.reduce((sum, d) => sum + d.net, 0);
   const totalIncome = report.categories.reduce((sum, c) => sum + c.income, 0);
   const categories = [...report.categories].sort((a, b) => b.income - a.income);
-  const currentLabel = monthLabel(current.month, i18n.language);
 
-  const changeHint = (change: number | null) =>
-    change === null ? t("No previous month") : t("{{change}}% vs previous month", { change: change > 0 ? `+${change}` : change });
+  // Labels follow the loaded report, not the select, which is ahead while another period loads
+  const currentLabel = monthLabel(current.month, i18n.language);
+  const isSingleMonth = report.months.length === 1;
+  const periodLabel = isSingleMonth
+    ? currentLabel
+    : `${monthLabel(report.months[0].month, i18n.language)} – ${currentLabel}`;
+
+  /** Share of the running month, left out when the period is that month. */
+  const monthHint = (value: number) =>
+    isSingleMonth ? undefined : t("of which {{month}}: {{value}}", { month: currentLabel, value: formatAmount(value) });
+  const taxHints = [
+    monthHint(current.tax_collected),
+    current.tax_due > 0
+      ? t("Due in {{month}}: {{value}}", { month: currentLabel, value: formatAmount(current.tax_due) })
+      : t("No tax due this month"),
+  ];
 
   return (
     <div className="mt-3 d-flex flex-column gap-3">
@@ -164,51 +210,61 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
             >
               {PERIODS.map((p) => (
                 <option key={p} value={p}>
-                  {t("Last {{count}} months", { count: p })}
+                  {p === 1 ? t("Current month") : t("Last {{count}} months", { count: p })}
                 </option>
               ))}
             </Form.Select>
           </div>
         </Card.Header>
         <Card.Body className="p-3">
+          <div className="text-muted small mb-3">
+            {report.wallet_visible && (
+              <div>
+                {t("Net result = income minus expenses of all wallet divisions. Transfers between the own divisions are not counted.")}
+              </div>
+            )}
+            <div>
+              {t("Tax collected = approved payments. Due = taxes charged in the month. Outstanding = sum of all active accounts with a negative deposit.")}
+            </div>
+          </div>
           <Row className="g-3">
             {report.wallet_visible && (
               <>
                 <Col xs={12} sm={6} xl>
                   <Kpi
-                    label={t("Income · {{month}}", { month: currentLabel })}
-                    value={formatAmount(current.income)}
+                    label={t("Income")}
+                    period={periodLabel}
+                    value={formatAmount(periodTotal("income"))}
                     valueClass="text-info"
-                    hint={changeHint(incomeChange)}
+                    hints={[monthHint(current.income)]}
                   />
                 </Col>
                 <Col xs={12} sm={6} xl>
                   <Kpi
-                    label={t("Expenses · {{month}}", { month: currentLabel })}
-                    value={formatAmount(current.expenses)}
+                    label={t("Expenses")}
+                    period={periodLabel}
+                    value={formatAmount(periodTotal("expenses"))}
                     valueClass="text-warning"
-                    hint={changeHint(expensesChange)}
+                    hints={[monthHint(current.expenses)]}
                   />
                 </Col>
                 <Col xs={12} sm={6} xl>
                   <Kpi
-                    label={t("Net result · {{month}}", { month: currentLabel })}
-                    value={formatAmount(current.net)}
-                    valueClass={balanceClass(current.net)}
-                    hint={t("Period: {{value}}", { value: formatAmount(periodNet) })}
+                    label={t("Net result")}
+                    period={periodLabel}
+                    value={formatAmount(periodNet)}
+                    valueClass={balanceClass(periodNet)}
+                    hints={[monthHint(current.net)]}
                   />
                 </Col>
               </>
             )}
             <Col xs={12} sm={6} xl>
               <Kpi
-                label={t("Tax collected · {{month}}", { month: currentLabel })}
-                value={formatAmount(current.tax_collected)}
-                hint={
-                  current.tax_due > 0
-                    ? t("Due: {{value}}", { value: formatAmount(current.tax_due) })
-                    : t("No tax due this month")
-                }
+                label={t("Tax collected")}
+                period={periodLabel}
+                value={formatAmount(periodTotal("tax_collected"))}
+                hints={taxHints}
               />
             </Col>
             <Col xs={12} sm={6} xl>
@@ -216,7 +272,7 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
                 label={t("Outstanding")}
                 value={formatAmount(-report.outstanding)}
                 valueClass={balanceClass(-report.outstanding)}
-                hint={t("{{count}} account(s) in arrears", { count: report.outstanding_accounts })}
+                hints={[t("{{count}} account(s) with a negative deposit", { count: report.outstanding_accounts })]}
               />
             </Col>
           </Row>
@@ -227,13 +283,21 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
         <Row className="g-3">
           <Col xs={12} xl={8}>
             <Card className="bg-dark border-secondary h-100 p-3">
-              <h6 className="mb-2">{t("Income vs expenses per month")}</h6>
+              <SectionHeader
+                title={t("Income vs expenses per month")}
+                description={t("One value per calendar month. The current month is still running.")}
+                badge={<ScopeBadge period={periodLabel} />}
+              />
               <Chart options={chartOptions} series={chartSeries} type="line" height={360} />
             </Card>
           </Col>
           <Col xs={12} xl={4}>
             <Card className="bg-dark border-secondary h-100 p-3">
-              <h6 className="mb-3">{t("Income and expenses by category")}</h6>
+              <SectionHeader
+                title={t("Income and expenses by category")}
+                description={t("Total of the period. The percentage is the share of all income, expenses are red.")}
+                badge={<ScopeBadge period={periodLabel} />}
+              />
               {categories.length === 0 ? (
                 <div className="text-muted small">{t("No wallet data in this period.")}</div>
               ) : (
@@ -271,8 +335,12 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
       <Row className="g-3">
         <Col xs={12} lg={6}>
           <Card className="bg-dark border-secondary h-100 p-3">
-            <h6 className="mb-2">{t("Tax accounts")}</h6>
-            <Table variant="dark" size="sm" className="mb-0 align-middle">
+            <SectionHeader
+                title={t("Tax accounts")}
+                description={t("Deposits as they are now. In arrears = negative deposit, or less than one tax payment and none made within the last tax period.")}
+                badge={<ScopeBadge />}
+              />
+            <Table responsive variant="dark" size="sm" className="mb-0 align-middle">
               <thead>
                 <tr>
                   <th scope="col">{t("Status")}</th>
@@ -297,13 +365,22 @@ export function FinanceTab({ ownerId }: FinanceTabProps) {
         {report.wallet_visible && (
           <Col xs={12} lg={6}>
             <Card className="bg-dark border-secondary h-100 p-3">
-              <h6 className="mb-2">{t("Wallet divisions")}</h6>
-              <Table variant="dark" size="sm" className="mb-0 align-middle">
+              <SectionHeader
+                title={t("Wallet divisions")}
+                description={t("Balance as of the last wallet update. Net = income minus expenses in the period.")}
+              />
+              <Table responsive variant="dark" size="sm" className="mb-0 align-middle">
                 <thead>
                   <tr>
                     <th scope="col">{t("Division")}</th>
-                    <th scope="col" className="text-end">{t("Balance")}</th>
-                    <th scope="col" className="text-end">{t("Net · {{month}}", { month: currentLabel })}</th>
+                    <th scope="col" className="text-end">
+                      <div>{t("Balance")}</div>
+                      <ScopeBadge />
+                    </th>
+                    <th scope="col" className="text-end">
+                      <div>{t("Net")}</div>
+                      <ScopeBadge period={periodLabel} />
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
