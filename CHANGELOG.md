@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.8.0] - 2026-12-30
+
 ### Changed
 
 - Finance report: the selected period applies to all income, expense, tax and division figures, every figure shows whether it covers the period or the current state
@@ -1325,5 +1327,6 @@ python manage.py taxsystem_migrate_payments
 [5.7.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.6.0...v5.7.0 "v5.7.0"
 [5.7.1]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.0...v5.7.1 "v5.7.1"
 [5.7.2]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.1...v5.7.2 "v5.7.2"
-[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.2...HEAD "In Development"
+[5.8.0]: https://github.com/Geuthur/aa-taxsystem/compare/v5.7.2...v5.8.0 "v5.8.0"
+[in development]: https://github.com/Geuthur/aa-taxsystem/compare/v5.8.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-taxsystem/issues "report any issues"
