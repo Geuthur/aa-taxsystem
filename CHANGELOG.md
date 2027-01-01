@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - Development dependencies: `minimatch` 11.0.10 → 11.0.31 in both lockfiles (Dependabot alert GHSA-p9q2-3w37-w9wr, CPU DoS); the app itself is not affected
+- Development dependencies: `js-yaml` 4.3.2 → 4.3.3 in the frontend lockfile (Dependabot alert GHSA-2xrw-5p2q-h55j, resource consumption); the app itself is not affected
 
 ## [5.8.0] - 2026-12-30
 
